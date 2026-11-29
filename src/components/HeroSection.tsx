@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Copy } from 'lucide-react';
 import { HERO_PILLARS, PROFILE } from '../data/portfolio';
 import type { PillarKey } from '../utils/portfolioLogic';
@@ -15,7 +14,6 @@ export function HeroSection({
   onNavigate,
   onOpenPillarWork,
 }: HeroSectionProps) {
-  const [portraitFailed, setPortraitFailed] = useState(false);
   const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, path: PagePath) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
@@ -89,40 +87,108 @@ export function HeroSection({
         </div>
 
         <aside
-          aria-label="Jesse Modric Portrait and Discipline Overview"
-          className="flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-5 lg:col-span-5"
+          aria-label="Jesse Modric Hybrid Discipline Overview"
+          className="flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-6 lg:col-span-5"
         >
           <div className="flex items-center justify-between text-xs font-mono text-[#9fb0a7]">
             <span>{PROFILE.handle}</span>
             <button
               type="button"
-              onClick={() => onNavigate('/credentials')}
+              onClick={() => onNavigate('/about')}
               className="font-semibold text-[#c9f36a] hover:underline underline-offset-4 cursor-pointer"
             >
-              B.Sc. CS, UNN · Credentials →
+              B.Sc. CS, UNN →
             </button>
           </div>
 
-          <div className="relative my-4 aspect-[4/3] w-full overflow-hidden rounded-xl border border-[rgba(225,242,230,0.12)] bg-[#0b1010]">
-            {!portraitFailed ? (
-              <img
-                src={PROFILE.portraitUrl}
-                alt="Muodili Sopuluchukwu Jesse (Jesse Modric) seated in a dark suit at a University of Nigeria leadership desk"
-                referrerPolicy="no-referrer"
-                onError={() => setPortraitFailed(true)}
-                className="h-full w-full object-cover object-[56%_24%]"
+          <div className="my-5 flex items-center justify-center rounded-xl border border-[rgba(225,242,230,0.1)] bg-[#0b1010] p-5">
+            <svg
+              viewBox="0 0 360 270"
+              className="h-auto w-full max-w-[330px]"
+              role="img"
+              aria-label="Diagram showing intersection of Software Engineering, NVIDIA DLI AI Education, and Web3 Strategy"
+            >
+              <defs>
+                <pattern id="gridPattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M 24 0 L 0 0 0 24"
+                    fill="none"
+                    stroke="rgba(225,242,230,0.06)"
+                    strokeWidth="1"
+                  />
+                </pattern>
+              </defs>
+              <rect width="360" height="270" rx="10" fill="url(#gridPattern)" />
+              <circle
+                cx="180"
+                cy="92"
+                r="62"
+                fill="rgba(201,243,106,0.07)"
+                stroke="#c9f36a"
+                strokeWidth="1.5"
               />
-            ) : (
-              <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center">
-                <span className="font-display text-3xl font-extrabold text-[#c9f36a]">JM</span>
-                <span className="mt-2 text-xs text-[#a7b4ad]">{PROFILE.fullName}</span>
-              </div>
-            )}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b1010]/90 via-[#0b1010]/35 to-transparent px-4 pt-8 pb-3">
-              <p className="text-xs font-medium text-[#e4ece7]">
-                Software · Applied AI · Web3 Strategy
-              </p>
-            </div>
+              <circle
+                cx="132"
+                cy="172"
+                r="62"
+                fill="rgba(142,224,193,0.06)"
+                stroke="#8ee0c1"
+                strokeWidth="1.5"
+              />
+              <circle
+                cx="228"
+                cy="172"
+                r="62"
+                fill="rgba(255,155,112,0.06)"
+                stroke="#ff9b70"
+                strokeWidth="1.5"
+              />
+              <circle cx="180" cy="146" r="21" fill="#c9f36a" />
+              <text
+                x="180"
+                y="151"
+                textAnchor="middle"
+                fill="#0b1010"
+                fontSize="12"
+                fontWeight="800"
+                fontFamily="Bricolage Grotesque, sans-serif"
+              >
+                JM
+              </text>
+              <text
+                x="180"
+                y="64"
+                textAnchor="middle"
+                fill="#c9f36a"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                BUILD · DEV
+              </text>
+              <text
+                x="120"
+                y="196"
+                textAnchor="middle"
+                fill="#8ee0c1"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                TEACH · AI
+              </text>
+              <text
+                x="238"
+                y="196"
+                textAnchor="middle"
+                fill="#ff9b70"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="JetBrains Mono, monospace"
+              >
+                WEB3 · COPY
+              </text>
+            </svg>
           </div>
 
           <div className="space-y-1.5 border-t border-[rgba(225,242,230,0.12)] pt-4">

@@ -13,7 +13,6 @@ import {
 import { AiLabPage } from './components/AiLabPage';
 import { Web3HubPage } from './components/Web3HubPage';
 import { PlaygroundPage, type PrefillInquiryDraft } from './components/PlaygroundPage';
-import { CredentialsPage } from './components/CredentialsPage';
 import { CollaborateHub } from './components/CollaborateHub';
 import { PageHeaderBanner } from './components/PageHeaderBanner';
 import { PROFILE, SELECTED_PROJECTS } from './data/portfolio';
@@ -77,6 +76,14 @@ function PortfolioShell() {
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  useEffect(() => {
+    try {
+      window.localStorage.removeItem('jm_custom_certificate_uploads_v1');
+    } catch {
+      // Ignore storage errors cleanly
+    }
   }, []);
 
   useEffect(() => {
@@ -231,10 +238,6 @@ function PortfolioShell() {
 
         {currentPath === '/web3-hub' && (
           <Web3HubPage onNavigate={navigate} onOpenPillarWork={openPillarWork} />
-        )}
-
-        {currentPath === '/credentials' && (
-          <CredentialsPage onNavigate={navigate} onNotify={showToast} />
         )}
 
         {currentPath === '/playground' && (

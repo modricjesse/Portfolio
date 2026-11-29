@@ -29,7 +29,7 @@ export function HomeDirectorySection({ onNavigate }: HomeDirectorySectionProps) 
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[#a7b4ad]">
-          Choose any section below to jump straight into its full page — from AI RAG labs, Web3 threads, and the verified credentials &amp; certificates vault to live GitHub builds and Google Calendar scheduling.
+          Choose any section below to jump straight into its full page — from AI RAG labs, Web3 threads, and the interactive brief builder to live GitHub builds and Google Calendar scheduling.
         </p>
       </div>
 
@@ -37,16 +37,13 @@ export function HomeDirectorySection({ onNavigate }: HomeDirectorySectionProps) 
         {subPages.map((page, index) => {
           const accent = ACCENT_CYCLE[index % ACCENT_CYCLE.length];
           const [accentText, hoverBorder] = accent.split(' ');
-          const isFinalBanner = index === subPages.length - 1 && subPages.length % 3 === 1;
           return (
             <button
               key={page.path}
               type="button"
               onClick={() => onNavigate(page.path)}
               data-testid={`home-page-card-${page.path.slice(1)}`}
-              className={`group flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.13)] bg-[#111a19] p-6 text-left transform-gpu transition-[transform,translate,scale,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#14201e] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#c9f36a] ${hoverBorder} ${
-                isFinalBanner ? 'md:col-span-2 lg:col-span-3' : ''
-              }`}
+              className={`group flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.13)] bg-[#111a19] p-6 text-left transform-gpu transition-[transform,translate,scale,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[#14201e] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#c9f36a] ${hoverBorder}`}
             >
               <div>
                 <p className={`text-xs font-bold tracking-wide ${accentText}`}>

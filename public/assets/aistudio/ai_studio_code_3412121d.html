@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1010">
+<meta name="author" content="Muodili Sopuluchukwu Jesse (Jesse Modric)">
+<meta name="keywords" content="Jesse Modric, Muodili Sopuluchukwu Jesse, @modricjesse, software development, React, TypeScript, NVIDIA DLI, AI education, Busha, Web3, blockchain, technical writing">
+<meta name="description" content="Muodili Sopuluchukwu Jesse (Jesse Modric) — Hybrid builder: Frontend & Python developer, NVIDIA DLI AI Instructor, and Web3 & content strategist.">
+<title>Jesse Modric (@modricjesse) — Builder · AI Educator · Web3 Strategist</title>
+<style>
+:root{
+  --bg:#0b1010;
+  --panel:#111a19;
+  --panel2:#172321;
+  --ink:#f3f5ef;
+  --muted:#a7b4ad;
+  --line:rgba(225,242,230,.13);
+  --lime:#c9f36a;
+  --mint:#8ee0c1;
+  --orange:#ff9b70;
+  --max:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
+
+/* Header & Mobile Drawer */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:40;
+  background:rgba(11,16,16,.84);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  height:78px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.brand{font-weight:850;letter-spacing:-.06em;font-size:1.35rem;display:flex;align-items:center;gap:10px}
+.brand span.dot{color:var(--lime)}
+.brand small{
+  font-size:.7rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  color:var(--muted);
+  border:1px solid var(--line);
+  padding:3px 9px;
+  border-radius:999px;
+}
+.navlinks{display:flex;gap:26px;color:var(--muted);font-size:.9rem}
+.navlinks a:hover,.textlink:hover{color:var(--lime)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.pill{
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:9px 16px;
+  color:var(--ink);
+  font-size:.85rem;
+  font-weight:600;
+  transition:.2s;
+  background:transparent;
+  cursor:pointer;
+}
+.pill:hover{border-color:var(--lime);color:var(--lime)}
+.menu-btn{
+  display:none;
+  width:42px;
+  height:42px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:var(--ink);
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  font-size:1.1rem;
+}
+.mobile-drawer{
+  display:none;
+  border-top:1px solid var(--line);
+  background:var(--bg);
+  padding:18px 22px 24px;
+}
+.mobile-drawer.open{display:grid;gap:12px}
+.mobile-drawer a{
+  padding:10px 0;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* Hero */
+.hero{padding:86px 0 82px;position:relative;overflow:hidden}
+.hero:after{
+  content:"";
+  position:absolute;
+  width:580px;
+  height:580px;
+  border-radius:50%;
+  right:-140px;
+  top:-180px;
+  background:radial-gradient(circle,rgba(201,243,106,.16),rgba(142,224,193,.06) 44%,transparent 70%);
+  pointer-events:none;
+}
+.hero-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(290px,.8fr);
+  gap:54px;
+  align-items:center;
+  position:relative;
+  z-index:1;
+}
+.hero-copy{min-width:0}
+.status-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+.eyebrow{
+  color:var(--lime);
+  font-size:.75rem;
+  font-weight:800;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.eyebrow:before{content:"";width:24px;height:1px;background:var(--lime)}
+.loc-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:.75rem;
+  color:#d9e5dc;
+  background:var(--panel);
+  border:1px solid var(--line);
+  padding:5px 12px;
+  border-radius:999px;
+}
+.loc-pill .pulse{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--lime);
+  box-shadow:0 0 0 4px rgba(201,243,106,.18);
+}
+h1{
+  font-size:clamp(3rem,7.2vw,6.4rem);
+  line-height:.96;
+  letter-spacing:-.075em;
+  margin:0 0 22px;
+  max-width:920px;
+  font-weight:850;
+}
+h1 em{font-style:normal;color:var(--lime)}
+.hero p.lead{max-width:650px;color:var(--muted);font-size:clamp(1.03rem,1.8vw,1.2rem);margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:9px;
+  padding:13px 20px;
+  border-radius:999px;
+  font-weight:750;
+  font-size:.9rem;
+  transition:.2s;
+  cursor:pointer;
+  border:none;
+}
+.btn.primary{background:var(--lime);color:#11180b}
+.btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 34px #c9f36a2c}
+.btn.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}
+.btn.secondary:hover{border-color:var(--lime);color:var(--lime)}
+
+.hero-foot{
+  margin-top:44px;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+  color:var(--muted);
+  font-size:.82rem;
+  padding-top:24px;
+  border-top:1px solid var(--line);
+}
+.hero-foot strong{display:block;color:var(--ink);font-size:.96rem;margin-bottom:2px}
+.hero-foot .accent-build{color:var(--lime)}
+.hero-foot .accent-ai{color:var(--mint)}
+.hero-foot .accent-web3{color:var(--orange)}
+
+.socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.socials a,.socials button{
+  border:1px solid var(--line);
+  background:var(--panel);
+  border-radius:999px;
+  padding:8px 13px;
+  font-size:.78rem;
+  color:#dce5dd;
+  transition:.2s;
+  cursor:pointer;
+}
+.socials a:hover,.socials button:hover{border-color:var(--lime);color:var(--lime);transform:translateY(-2px)}
+
+/* Portrait */
+.portrait-frame{
+  margin:0;
+  position:relative;
+  border:1px solid var(--line);
+  border-radius:26px;
+  padding:10px;
+  background:linear-gradient(145deg,#26352e,#111a19);
+  box-shadow:0 28px 90px #0008;
+  transform:rotate(1.4deg);
+}
+.portrait-media{
+  overflow:hidden;
+  border-radius:18px;
+  background:#141d1b;
+}
+.portrait-frame img{
+  display:block;
+  width:100%;
+  aspect-ratio:4/5;
+  object-fit:cover;
+  object-position:50% 30%;
+  transform:scale(1.22);
+  transform-origin:52% 32%;
+  filter:grayscale(100%) contrast(1.06);
+}
+.portrait-caption{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  padding:13px 7px 4px;
+  color:var(--muted);
+  font-size:.72rem;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+}
+
+/* Hybrid Lens Bar */
+.lens-band{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(17,26,25,.9),rgba(11,16,16,.95));
+  padding:22px 0;
+}
+.lens-inner{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+}
+.lens-label{
+  font-size:.76rem;
+  text-transform:uppercase;
+  letter-spacing:.14em;
+  color:var(--muted);
+  font-weight:700;
+}
+.lens-label strong{color:var(--ink)}
+.lens-tabs{
+  display:inline-flex;
+  flex-wrap:wrap;
+  gap:6px;
+  background:var(--bg);
+  border:1px solid var(--line);
+  padding:5px;
+  border-radius:999px;
+}
+.lens-tab{
+  background:transparent;
+  border:none;
+  color:var(--muted);
+  padding:8px 15px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:700;
+  cursor:pointer;
+  transition:.18s;
+}
+.lens-tab:hover{color:var(--ink)}
+.lens-tab[aria-selected="true"]{background:var(--lime);color:#10170b}
+.lens-brief{
+  margin-top:14px;
+  padding:14px 18px;
+  border-radius:14px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  font-size:.9rem;
+  color:#d9e2db;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:12px;
+  align-items:center;
+}
+.lens-brief span.badge-mini{
+  font-size:.72rem;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--lime);
+}
+
+/* Sections */
+.section{padding:88px 0;border-top:1px solid var(--line)}
+.section.no-top{border-top:none}
+.section-head{display:flex;justify-content:space-between;gap:40px;align-items:end;margin-bottom:40px}
+.kicker{color:var(--lime);text-transform:uppercase;letter-spacing:.15em;font-size:.72rem;font-weight:800}
+.section h2{font-size:clamp(2.2rem,5vw,4rem);letter-spacing:-.065em;line-height:1.02;margin:10px 0 0}
+.section-intro{max-width:440px;color:var(--muted);margin:0}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:52px}
+.about-copy{font-size:1.18rem;letter-spacing:-.015em;color:#d9e1db}
+.about-copy strong{color:var(--lime);font-weight:700}
+.fact-strip{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:26px;
+}
+.fact{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:14px 16px;
+}
+.fact span{display:block;font-size:.68rem;text-transform:uppercase;letter-spacing:.12em;color:var(--lime);margin-bottom:4px}
+.fact strong{font-size:.92rem;color:var(--ink)}
+.manifesto{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:24px;
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.manifesto:after{content:"✳";position:absolute;right:18px;top:-6px;color:#c9f36a22;font-size:8rem;pointer-events:none}
+.manifesto blockquote{font-size:1.58rem;line-height:1.25;letter-spacing:-.04em;margin:0;position:relative;z-index:1}
+.manifesto small{display:block;margin-top:24px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:.7rem}
+.cert-list{
+  margin-top:22px;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.cert-chip{
+  font-size:.74rem;
+  padding:5px 10px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  color:#d7e2da;
+}
+
+/* Expertise Cards */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:28px;
+  min-height:215px;
+  transition:.25s;
+}
+.card:hover{transform:translateY(-4px);border-color:#c9f36a77}
+.card.dimmed{opacity:.38}
+.card-top{display:flex;justify-content:space-between;font-size:.78rem;font-weight:800;letter-spacing:.08em}
+.card[data-pillar="build"] .card-top{color:var(--lime)}
+.card[data-pillar="ai"] .card-top{color:var(--mint)}
+.card[data-pillar="web3"] .card-top{color:var(--orange)}
+.card h3{font-size:1.5rem;letter-spacing:-.04em;margin:24px 0 8px}
+.card p{color:var(--muted);margin:0;max-width:480px;font-size:.95rem}
+
+/* Selected Work */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.work{
+  padding:28px;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:linear-gradient(145deg,var(--panel2),var(--panel));
+  min-height:270px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  transition:.25s;
+}
+.work:hover{border-color:rgba(201,243,106,.45);transform:translateY(-3px)}
+.work.hidden{display:none}
+.work .num{font-size:.74rem;letter-spacing:.12em;font-weight:800;text-transform:uppercase}
+.work[data-pillar~="build"] .num{color:var(--lime)}
+.work[data-pillar="ai"] .num{color:var(--mint)}
+.work[data-pillar="web3"] .num{color:var(--orange)}
+.work h3{font-size:1.55rem;letter-spacing:-.045em;margin:20px 0 10px}
+.work p{color:var(--muted);margin:0;font-size:.94rem}
+.tagrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:20px}
+.tag{font-size:.72rem;border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#d0dad3}
+.work-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:.86rem}
+.textlink{font-weight:700;color:var(--ink)}
+
+/* Toolkit */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.skill{
+  border:1px solid var(--line);
+  background:var(--panel);
+  padding:18px;
+  border-radius:15px;
+  color:#dce5dd;
+  font-size:.9rem;
+  transition:.2s;
+}
+.skill.dimmed{opacity:.38}
+.skill span{display:block;color:var(--lime);font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px;font-weight:800}
+.skill[data-pillar="ai"] span{color:var(--mint)}
+.skill[data-pillar="web3"] span{color:var(--orange)}
+
+/* Journey */
+.timeline{display:grid;grid-template-columns:200px 1fr;gap:26px;padding:24px 0;border-top:1px solid var(--line)}
+.timeline time{color:var(--lime);font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;font-weight:700}
+.timeline h3{margin:0 0 6px;font-size:1.15rem}
+.timeline p{margin:0;color:var(--muted);max-width:760px;font-size:.95rem}
+
+/* Beyond the screen */
+.beyond{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.beyond article{border-radius:18px;padding:24px;background:var(--panel);border:1px solid var(--line)}
+.beyond .symbol{font-size:1.45rem}
+.beyond h3{margin:14px 0 6px;font-size:1.15rem}
+.beyond p{margin:0;color:var(--muted);font-size:.9rem}
+.culture-bar{
+  margin-top:16px;
+  padding:16px 20px;
+  border-radius:16px;
+  border:1px solid var(--line);
+  background:var(--panel);
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+  justify-content:space-between;
+  font-size:.84rem;
+  color:var(--muted);
+}
+.culture-bar strong{color:var(--ink)}
+
+/* Contact */
+.contact{padding:78px 0 96px}
+.contact-box{
+  padding:clamp(30px,6vw,68px);
+  border-radius:28px;
+  background:var(--lime);
+  color:#10170b;
+  position:relative;
+  overflow:hidden;
+}
+.contact-box:after{
+  content:"JM";
+  position:absolute;
+  right:-10px;
+  bottom:-100px;
+  font-size:clamp(10rem,24vw,22rem);
+  font-weight:900;
+  letter-spacing:-.12em;
+  color:#0b10100d;
+  pointer-events:none;
+}
+.contact-box .kicker{color:#34451b}
+.contact-box h2{font-size:clamp(2.6rem,6.5vw,5.4rem);line-height:.95;letter-spacing:-.075em;max-width:780px;margin:14px 0 20px}
+.contact-box p{max-width:580px;color:#2e3d24;font-weight:500}
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;position:relative;z-index:1}
+.contact-box .btn-dark{background:#10170b;color:var(--ink);padding:13px 22px;border-radius:999px;font-weight:750;font-size:.9rem;display:inline-flex;align-items:center;gap:8px}
+.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}
+.contact-links a,.contact-links button{
+  font-size:.83rem;
+  font-weight:700;
+  border:1px solid #26351b66;
+  background:transparent;
+  color:#10170b;
+  padding:9px 14px;
+  border-radius:999px;
+  cursor:pointer;
+}
+.contact-links a:hover,.contact-links button:hover{background:#10170b;color:var(--ink)}
+
+.footer{
+  padding:24px 0 38px;
+  color:var(--muted);
+  font-size:.8rem;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:14px;
+  border-top:1px solid var(--line);
+}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:22px;
+  right:22px;
+  background:var(--ink);
+  color:#0b1010;
+  padding:10px 16px;
+  border-radius:999px;
+  font-size:.82rem;
+  font-weight:750;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+  opacity:0;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:.2s;
+  z-index:60;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:860px){
+  .hero-layout{grid-template-columns:1fr;gap:36px}
+  .portrait-frame{max-width:430px;transform:none}
+  .portrait-frame img{aspect-ratio:5/4;object-position:50% 26%;transform:scale(1.16);transform-origin:52% 28%}
+  .hero-foot{grid-template-columns:1fr}
+  .about-grid,.cards,.work-grid{grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .beyond{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .wrap{width:min(100% - 32px,var(--max))}
+  .navlinks,.nav-right .pill{display:none}
+  .menu-btn{display:inline-flex}
+  .hero{padding:56px 0 58px}
+  .section{padding:68px 0}
+  .section-head{display:block}
+  .section-intro{margin-top:14px}
+  .timeline{grid-template-columns:1fr;gap:6px}
+  .fact-strip{grid-template-columns:1fr}
+  .footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">JESSE<span class="dot">.</span> <small>@modricjesse</small></a>
+    <nav class="navlinks" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#expertise">Expertise</a>
+      <a href="#work">Work</a>
+      <a href="#toolkit">Toolkit</a>
+      <a href="#journey">Journey</a>
+    </nav>
+    <div class="nav-right">
+      <a class="pill" href="#contact">Let’s connect ↗</a>
+      <button class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">☰</button>
+    </div>
+  </div>
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#about">01 · About</a>
+    <a href="#expertise">02 · Expertise</a>
+    <a href="#work">03 · Selected Work</a>
+    <a href="#toolkit">04 · Toolkit</a>
+    <a href="#journey">05 · Journey</a>
+    <a href="#beyond">06 · Beyond the Screen</a>
+    <a href="#contact">Connect / Links ↗</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="wrap hero">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <div class="status-row">
+          <div class="eyebrow">Builder · AI Educator · Web3 Strategist</div>
+          <span class="loc-pill"><span class="pulse"></span>Enugu → Lagos (Dec 2026)</span>
+        </div>
+        <h1>Building what’s next.<br><em>Making it make sense.</em></h1>
+        <p class="lead">
+          I’m <strong>Muodili Sopuluchukwu Jesse</strong> (Jesse Modric) — a Computer Science graduate, NVIDIA DLI Certified Instructor, and Busha Web3 Educator. I ship clean web products, run applied AI workshops, and turn complex DeFi &amp; blockchain systems into clear, human narratives.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#work">Explore selected work <span>↘</span></a>
+          <a class="btn secondary" href="#contact">Start a conversation ↗</a>
+        </div>
+        <div class="hero-foot">
+          <div><strong class="accent-build">Software &amp; Frontend</strong>React, TypeScript, Python, SQL — shipped via Antigravity IDE &amp; Vercel</div>
+          <div><strong class="accent-ai">AI &amp; Deep Learning</strong>NVIDIA DLI Certified Instructor · RAG, multimodal agents &amp; workshops</div>
+          <div><strong class="accent-web3">Web3 &amp; Strategy</strong>Busha educator · BTC/ETH/SOL, CoW DAO, 0G Labs, Pharos &amp; copywriting</div>
+        </div>
+        <div class="socials" aria-label="Quick Hub Links">
+          <a href="https://github.com/Modricjesse" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://x.com/Modricjesse" target="_blank" rel="noopener noreferrer">X (@Modricjesse) ↗</a>
+          <a href="https://www.linkedin.com/in/modricjesse/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://www.instagram.com/modricjesse/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <a href="https://rudani.vercel.app" target="_blank" rel="noopener noreferrer">Rudani App ↗</a>
+          <button type="button" data-copy="modricjesse@gmail.com">Copy Email</button>
+        </div>
+      </div>
+
+      <figure class="portrait-frame">
+        <div class="portrait-media">
+          <img src="jesse_modric_assets/jesse-modric-event-photo.jpg" alt="Jesse Modric speaking at a Decentralized AI and Web3 community event">
+        </div>
+        <figcaption class="portrait-caption"><span>Jesse Modric · @modricjesse</span><span>Decentralized AI &amp; Web3</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- HYBRID LENS SWITCHER -->
+  <div class="lens-band" id="lens">
+    <div class="wrap">
+      <div class="lens-inner">
+        <div class="lens-label"><strong>Hybrid View</strong> · Filter this portfolio by what you’re hiring or collaborating for:</div>
+        <div class="lens-tabs" role="tablist" aria-label="Portfolio perspective filter">
+          <button class="lens-tab" role="tab" aria-selected="true" data-lens="all">All · Hybrid</button>
+          <button class="lens-tab" role="tab" aria-selected="false" data-lens="build">Build · Dev</button>
+          <button class="lens-tab" role="tab" aria-selected="false" data-lens="ai">Teach · AI</button>
+          <button class="lens-tab" role="tab" aria-selected="false" data-lens="web3">Narrate · Web3 &amp; Copy</button>
+        </div>
+      </div>
+      <div class="lens-brief" id="lensBrief">
+        <div>
+          <span class="badge-mini" id="lensTag">HYBRID MODE</span>
+          <span id="lensText">Viewing the full picture: frontend &amp; Python builds, NVIDIA DLI instruction, and Web3 ecosystem strategy.</span>
+        </div>
+        <a class="textlink" href="#work">Jump to filtered projects ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="section no-top" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">01 / The person behind the work</div>
+          <h2>Curious by nature.<br>Builder by practice.</h2>
+        </div>
+        <p class="section-intro">
+          Understand the system, strip away the jargon, and build something people can actually use.
+        </p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <div class="about-copy">
+            My foundation is in <strong>Computer Science (UNN)</strong>, where my thesis explored integrating blockchain into an online hospital system for communicable diseases. Today, my work spans three connected lanes: shipping responsive web interfaces, teaching applied AI &amp; deep learning, and translating Web3 protocols into plain-English education and conversion copy.
+            <br><br>
+            Whether I’m prototyping in Antigravity IDE, breaking down RAG pipelines in a university lab, or writing a Busha security thread on self-custody and Naira off-ramping, the goal stays consistent: make powerful technology usable.
+          </div>
+          <div class="fact-strip">
+            <div class="fact"><span>Base &amp; Next Chapter</span><strong>Enugu → Lagos (Dec 2026)</strong></div>
+            <div class="fact"><span>Degree</span><strong>B.Sc. Computer Science, UNN</strong></div>
+            <div class="fact"><span>Instructor Credential</span><strong>NVIDIA DLI Certified</strong></div>
+            <div class="fact"><span>Workflow Stack</span><strong>Antigravity · GitHub · Vercel</strong></div>
+          </div>
+        </div>
+        <div class="manifesto">
+          <div>
+            <blockquote>“Technology is most powerful when people can understand it, use it, and build with it.”</blockquote>
+            <small>Builder &amp; Educator Philosophy</small>
+          </div>
+          <div class="cert-list" aria-label="Certifications and training">
+            <span class="cert-chip">NVIDIA DLI Instructor</span>
+            <span class="cert-chip">AWS AI &amp; ML</span>
+            <span class="cert-chip">Cybersecurity</span>
+            <span class="cert-chip">Python Programming</span>
+            <span class="cert-chip">Digital Marketing</span>
+            <span class="cert-chip">Graphic Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="section" id="expertise">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">02 / What I bring</div>
+          <h2>Four ways I<br>create value.</h2>
+        </div>
+        <p class="section-intro">A connected skill set for engineering teams, AI developer communities, and Web3 protocols.</p>
+      </div>
+      <div class="cards">
+        <article class="card" data-pillar="build">
+          <div class="card-top"><span>01 — BUILD · SOFTWARE &amp; FRONTEND</span><span>↗</span></div>
+          <h3>Web apps &amp; rapid prototypes</h3>
+          <p>Responsive, mobile-first applications built with HTML, CSS, JavaScript, React, TypeScript, Python, and SQL—shipped cleanly from Antigravity IDE and GitHub to Vercel.</p>
+        </article>
+        <article class="card" data-pillar="ai">
+          <div class="card-top"><span>02 — TEACH · AI &amp; COMPUTING</span><span>↗</span></div>
+          <h3>NVIDIA DLI &amp; technical workshops</h3>
+          <p>Hands-on instruction across Python, deep learning, Retrieval-Augmented Generation (RAG), multimodal AI agents, and accelerated data science with RunTechSpace and university cohorts.</p>
+        </article>
+        <article class="card" data-pillar="web3">
+          <div class="card-top"><span>03 — CONNECT · WEB3 STRATEGY</span><span>↗</span></div>
+          <h3>Ecosystem education &amp; market intel</h3>
+          <p>Educational X threads, market recaps, crypto-security awareness, and onboarding campaigns for Busha—tracking BTC, ETH, SOL, XLM, CoW DAO, 0G Labs, SoSoValue, and Pharos.</p>
+        </article>
+        <article class="card" data-pillar="web3">
+          <div class="card-top"><span>04 — NARRATE · COPY &amp; CONTENT</span><span>↗</span></div>
+          <h3>Technical writing &amp; ghostwriting</h3>
+          <p>Sharp hooks, conversion copywriting, product explainers, and beginner mentorship in no-code and creative tech—turning dense specs into stories that convert.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTED WORK -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">03 / Selected projects</div>
+          <h2>Real work.<br>Practical outcomes.</h2>
+        </div>
+        <p class="section-intro">Software builds, academic blockchain research, Busha &amp; Web3 campaigns, and university AI workshops.</p>
+      </div>
+      <div class="work-grid">
+        <article class="work" data-pillar="build">
+          <div>
+            <div class="num">01 / FRONTEND &amp; WEB APPLICATION</div>
+            <h3>Rudani — Deployed web prototype</h3>
+            <p>A custom web application built around mobile-first layouts, clean user flows, and interactive frontend state. Developed end-to-end in Antigravity IDE with GitHub version control and deployed live on Vercel.</p>
+          </div>
+          <div>
+            <div class="tagrow"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vercel</span></div>
+            <div class="work-foot">
+              <span style="color:var(--muted)">Live deployment</span>
+              <a class="textlink" href="https://rudani.vercel.app" target="_blank" rel="noopener noreferrer">Open Rudani.vercel.app ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-pillar="build web3">
+          <div>
+            <div class="num">02 / HYBRID IDENTITY &amp; WEB HUB</div>
+            <h3>Custom portfolio replacing Linktree</h3>
+            <p>A bespoke, single-destination personal platform uniting software prototypes, AI workshop credentials, Busha threads, and social profiles—giving recruiters and founders instant signal without third-party link-in-bio clutter.</p>
+          </div>
+          <div>
+            <div class="tagrow"><span class="tag">Hybrid UX</span><span class="tag">JavaScript</span><span class="tag">UI Architecture</span><span class="tag">Vercel</span></div>
+            <div class="work-foot">
+              <span style="color:var(--muted)">You’re viewing v2</span>
+              <a class="textlink" href="#lens">Switch Portfolio Lens ↑</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-pillar="build">
+          <div>
+            <div class="num">03 / HEALTHTECH &amp; BLOCKCHAIN THESIS</div>
+            <h3>Blockchain-integrated online hospital</h3>
+            <p>B.Sc. Computer Science thesis at UNN: <em>“Design and Integration of Blockchain into an Online Hospital for Communicable Diseases.”</em> Architected around tamper-evident medical records, permissioned access, and digital case-reporting workflows.</p>
+          </div>
+          <div>
+            <div class="tagrow"><span class="tag">Blockchain</span><span class="tag">SQL</span><span class="tag">Access Control</span><span class="tag">HealthTech</span><span class="tag">UNN Thesis</span></div>
+            <div class="work-foot">
+              <span style="color:var(--muted)">Academic research</span>
+              <a class="textlink" href="#contact">Request thesis brief ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-pillar="web3">
+          <div>
+            <div class="num">04 / WEB3 STRATEGY &amp; EDUCATION</div>
+            <h3>Busha &amp; ecosystem campaigns</h3>
+            <p>High-retention X threads, crypto-security awareness campaigns, market summaries, and onboarding copy covering self-custody, Naira on/off-ramping, DEX aggregation, and decentralized AI infrastructure across Busha, CoW DAO, 0G Labs, SoSoValue, and Pharos.</p>
+          </div>
+          <div>
+            <div class="tagrow"><span class="tag">Busha</span><span class="tag">BTC · ETH · SOL · XLM</span><span class="tag">CoW DAO</span><span class="tag">0G Labs</span><span class="tag">SoSoValue</span><span class="tag">Pharos</span></div>
+            <div class="work-foot">
+              <span style="color:var(--muted)">Threads &amp; strategy</span>
+              <a class="textlink" href="https://x.com/Modricjesse" target="_blank" rel="noopener noreferrer">Read on X ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-pillar="ai">
+          <div>
+            <div class="num">05 / AI INSTRUCTION &amp; ADVOCACY</div>
+            <h3>NVIDIA DLI &amp; RunTechSpace workshops</h3>
+            <p>University deep-learning workshops, lab walkthroughs, and curriculum delivery alongside fellow NVIDIA DLI instructors and RunTechSpace—covering Retrieval-Augmented Generation (RAG), multimodal AI agents, and GPU-accelerated data science.</p>
+          </div>
+          <div>
+            <div class="tagrow"><span class="tag">NVIDIA DLI</span><span class="tag">RunTechSpace</span><span class="tag">RAG</span><span class="tag">Multimodal Agents</span><span class="tag">Python</span></div>
+            <div class="work-foot">
+              <span style="color:var(--muted)">Workshops &amp; labs</span>
+              <a class="textlink" href="https://www.linkedin.com/in/modricjesse/" target="_blank" rel="noopener noreferrer">LinkedIn updates ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="work" data-pillar="web3 ai">
+          <div>
+            <div class="num">06 / WRITING &amp; TALENT MENTORSHIP</div>
+            <h3>Conversion copy &amp; no-code mentoring</h3>
+            <p>Ghostwriting, product positioning, and technical documentation paired with hands-on mentorship helping beginners break into creative tech, no-code workflows, and digital storytelling.</p>
+          </div>
+          <div>
+            <div class="tagrow"><span class="tag">Copywriting</span><span class="tag">Ghostwriting</span><span class="tag">Technical Writing</span><span class="tag">Mentorship</span></div>
+            <div class="work-foot">
+              <span style="color:var(--muted)">Available for collabs</span>
+              <a class="textlink" href="#contact">Book a project ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOOLKIT -->
+  <section class="section" id="toolkit">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">04 / Technical &amp; creative toolkit</div>
+          <h2>Tools for turning<br>thinking into shipping.</h2>
+        </div>
+        <p class="section-intro">Everything I reach for across software engineering, AI training, and ecosystem storytelling.</p>
+      </div>
+      <div class="skills">
+        <div class="skill" data-pillar="build"><span>Frontend</span>HTML5 · CSS3 · JavaScript</div>
+        <div class="skill" data-pillar="build"><span>App Frameworks</span>React · TypeScript</div>
+        <div class="skill" data-pillar="build"><span>Backend &amp; Data</span>Python · SQL</div>
+        <div class="skill" data-pillar="build"><span>Dev Workflow</span>Antigravity IDE · GitHub · Vercel</div>
+        <div class="skill" data-pillar="ai"><span>AI &amp; Deep Learning</span>NVIDIA DLI · RAG · Multimodal Agents</div>
+        <div class="skill" data-pillar="ai"><span>Cloud &amp; Security</span>AWS AI/ML · Cybersecurity</div>
+        <div class="skill" data-pillar="web3"><span>Web3 Protocols</span>Busha · CoW DAO · 0G Labs · Pharos</div>
+        <div class="skill" data-pillar="web3"><span>Narrative &amp; Design</span>Copywriting · Graphic Design · Marketing</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section class="section" id="journey">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">05 / Experience &amp; trajectory</div>
+          <h2>A path built<br>across disciplines.</h2>
+        </div>
+        <p class="section-intro">From Nsukka classrooms and university AI labs to Web3 education and Lagos’s next chapter.</p>
+      </div>
+      <div class="timeline">
+        <time>Dec 2026 — Next</time>
+        <div>
+          <h3>Relocating to Lagos · Two-Year Training &amp; Study Program</h3>
+          <p>Transitioning from Enugu State (Nsukka / New GRA) to Lagos in December 2026 to begin an intensive two-year training and study program—expanding engineering, AI, and product work in Nigeria’s largest tech hub.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <time>Web3 · Current</time>
+        <div>
+          <h3>Content Contributor &amp; Web3 Educator — Busha</h3>
+          <p>Producing educational X threads, market recaps, crypto-security awareness campaigns, and product onboarding narratives bridging everyday Nigerian users and global Web3 rails.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <time>AI Instruction</time>
+        <div>
+          <h3>NVIDIA DLI Certified Instructor &amp; RunTechSpace Collaborator</h3>
+          <p>Co-delivering university AI and deep-learning workshops covering accelerated data science, RAG architectures, and multimodal agents.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <time>Operations · To Dec 2026</time>
+        <div>
+          <h3>School Compliance Officer</h3>
+          <p>Managing institutional operations, process standards, and compliance workflows (concluding tenure in December 2026 ahead of the Lagos move).</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <time>Teaching</time>
+        <div>
+          <h3>Computer Instructor &amp; Python Programmer — Digital Dreams Academy</h3>
+          <p>Taught foundational computing and Python programming, mentoring beginners into practical builders.</p>
+        </div>
+      </div>
+      <div class="timeline">
+        <time>Education</time>
+        <div>
+          <h3>B.Sc. Computer Science — University of Nigeria, Nsukka (UNN)</h3>
+          <p>Core training in algorithms, databases, and systems; final-year thesis focused on blockchain integration into an online hospital for communicable diseases.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEYOND THE SCREEN -->
+  <section class="section" id="beyond">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">06 / Beyond the screen</div>
+          <h2>Good work is<br>about people, too.</h2>
+        </div>
+        <p class="section-intro">What keeps me sharp, grounded, and curious away from the IDE.</p>
+      </div>
+      <div class="beyond">
+        <article>
+          <div class="symbol">⚽</div>
+          <h3>Football stats &amp; combat sport</h3>
+          <p>Closely following European &amp; international football (Yamal, Mbappé, Haaland, Messi, Ronaldo, Ballon d’Or &amp; Premier League metrics), alongside badminton and UFC.</p>
+        </article>
+        <article>
+          <div class="symbol">🍲</div>
+          <h3>Hands-on kitchen lab</h3>
+          <p>Cooking from scratch, tweaking spices, and treating recipe experiments with the same curiosity I bring to debugging.</p>
+        </article>
+        <article>
+          <div class="symbol">🤝</div>
+          <h3>Uhere circles &amp; outreach</h3>
+          <p>Grassroots community organizing in Uhere and monthly charity outreach to hospitals, unhoused individuals, and orphanages—plus eyeing World Youth Day Seoul 2027.</p>
+        </article>
+      </div>
+      <div class="culture-bar">
+        <span><strong>On rotation:</strong> Afrobeats (Fireboy DML)</span>
+        <span><strong>Watchlist taste:</strong> <em>The Blacklist</em> · <em>Breaking Bad</em> · <em>The Day of the Jackal</em> · <em>Berlin</em> · <em>Mission: Impossible</em></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div class="kicker">Available for builds, workshops &amp; Web3 strategy</div>
+        <h2>Let’s make something meaningful.</h2>
+        <p>Whether you need a frontend prototype shipped, an AI workshop delivered, or a Web3 narrative that actually converts—reach out directly.</p>
+        <div class="contact-actions">
+          <a class="btn-dark" href="mailto:modricjesse@gmail.com?subject=Let%27s%20build%20something">Email modricjesse@gmail.com ↗</a>
+        </div>
+        <div class="contact-links">
+          <button type="button" data-copy="modricjesse@gmail.com">Copy email</button>
+          <a href="https://github.com/Modricjesse" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://x.com/Modricjesse" target="_blank" rel="noopener noreferrer">X (@Modricjesse)</a>
+          <a href="https://www.linkedin.com/in/modricjesse/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="https://www.instagram.com/modricjesse/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://rudani.vercel.app" target="_blank" rel="noopener noreferrer">Rudani.vercel.app</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year"></span> Muodili Sopuluchukwu Jesse (Jesse Modric). Built with curiosity and intent.</span>
+  <span>Enugu → Lagos · Software · AI Education · Web3 Strategy</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Copied to clipboard</div>
+
+<script>
+  // Dynamic year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Mobile navigation drawer
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileDrawer.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.textContent = isOpen ? '✕' : '☰';
+  });
+  mobileDrawer.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileDrawer.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    });
+  });
+
+  // Hybrid Lens Switcher
+  const lensCopy = {
+    all: {
+      tag: 'HYBRID MODE',
+      text: 'Viewing the full picture: frontend & Python builds, NVIDIA DLI instruction, and Web3 ecosystem strategy.'
+    },
+    build: {
+      tag: 'BUILD · DEV LENS',
+      text: 'Spotlighting React, TypeScript, Python & SQL projects—including Rudani.vercel.app and my UNN blockchain thesis.'
+    },
+    ai: {
+      tag: 'TEACH · AI LENS',
+      text: 'Spotlighting NVIDIA DLI instruction, RunTechSpace RAG & multimodal workshops, and Python mentorship.'
+    },
+    web3: {
+      tag: 'NARRATE · WEB3 & COPY LENS',
+      text: 'Spotlighting Busha education, X threads, crypto-security campaigns, CoW DAO / 0G Labs / Pharos coverage, and copywriting.'
+    }
+  };
+
+  const tabs = document.querySelectorAll('.lens-tab');
+  const works = document.querySelectorAll('.work');
+  const cards = document.querySelectorAll('.card');
+  const skills = document.querySelectorAll('.skill');
+  const lensTag = document.getElementById('lensTag');
+  const lensText = document.getElementById('lensText');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const mode = tab.dataset.lens;
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+
+      lensTag.textContent = lensCopy[mode].tag;
+      lensText.textContent = lensCopy[mode].text;
+
+      works.forEach(item => {
+        const pillars = item.dataset.pillar.split(' ');
+        item.classList.toggle('hidden', mode !== 'all' && !pillars.includes(mode));
+      });
+
+      cards.forEach(card => {
+        card.classList.toggle('dimmed', mode !== 'all' && card.dataset.pillar !== mode);
+      });
+
+      skills.forEach(skill => {
+        skill.classList.toggle('dimmed', mode !== 'all' && skill.dataset.pillar !== mode);
+      });
+    });
+  });
+
+  // Copy-to-clipboard toast
+  const toast = document.getElementById('toast');
+  let toastTimer;
+  document.querySelectorAll('[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const val = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(val);
+        toast.textContent = `Copied ${val}`;
+      } catch {
+        toast.textContent = val;
+      }
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    });
+  });
+</script>
+</body>
+</html>

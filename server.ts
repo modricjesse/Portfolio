@@ -24,7 +24,7 @@ import {
 dotenv.config();
 
 const GITHUB_USERNAME = 'Modricjesse';
-const GITHUB_CACHE_TTL_MS = 5 * 60 * 1000;
+const GITHUB_CACHE_TTL_MS = 30 * 60 * 1000;
 
 interface GithubCacheEntry {
   fetchedAt: number;
@@ -60,19 +60,33 @@ async function fetchModricjesseGithubRepos(): Promise<{
     return { repos: githubReposCache.repos, cached: true };
   }
 
-  const headers: Record<string, string> = {
+  const url = `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed`;
+  const baseHeaders: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'jesse-modric-portfolio',
+    'X-GitHub-Api-Version': '2022-11-28',
   };
-  const token = process.env.GITHUB_TOKEN?.trim();
-  if (token) {
-    headers.Authorization = `Bearer ${token}`;
-  }
 
-  const response = await fetch(
-    `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed`,
-    { headers },
-  );
+  const token = process.env.GITHUB_TOKEN?.trim();
+  const hasUsableToken =
+    Boolean(token) && !token!.startsWith('MY_') && token !== 'undefined' && token !== 'null';
+
+  let response: Response;
+  if (hasUsableToken) {
+    response = await fetch(url, {
+      headers: {
+        ...baseHeaders,
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    // If a configured token is expired or invalid (401/403), retry public endpoint unauthenticated
+    if (response.status === 401 || response.status === 403) {
+      response = await fetch(url, { headers: baseHeaders });
+    }
+  } else {
+    response = await fetch(url, { headers: baseHeaders });
+  }
 
   if (!response.ok) {
     if (githubReposCache) {

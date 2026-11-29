@@ -233,12 +233,18 @@ export function SelectedWorkSection({
                   : primaryPillar === 'ai'
                     ? 'text-[#8ee0c1]'
                     : 'text-[#ff9b70]';
+              const hoverHighlightBorder =
+                primaryPillar === 'build'
+                  ? 'hover:border-[rgba(201,243,106,0.55)] focus-within:border-[rgba(201,243,106,0.55)]'
+                  : primaryPillar === 'ai'
+                    ? 'hover:border-[rgba(142,224,193,0.55)] focus-within:border-[rgba(142,224,193,0.55)]'
+                    : 'hover:border-[rgba(255,155,112,0.55)] focus-within:border-[rgba(255,155,112,0.55)]';
 
               return (
                 <article
                   key={project.id}
                   data-testid={`project-card-${project.id}`}
-                  className="flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.13)] bg-[#111a19] p-7 transition-colors duration-150 hover:border-[rgba(201,243,106,0.45)]"
+                  className={`group flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.13)] bg-[#111a19] p-7 transform-gpu transition-[transform,translate,scale,border-color,background-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:scale-[1.012] hover:bg-[#14201e] hover:shadow-[0_14px_34px_-16px_rgba(0,0,0,0.75)] motion-reduce:hover:transform-none ${hoverHighlightBorder}`}
                 >
                   <div>
                     <div className="flex items-baseline justify-between gap-3">
@@ -247,12 +253,12 @@ export function SelectedWorkSection({
                         {project.isCustomDb ? ' · Cloud SQL' : ''}
                       </p>
                       {project.yearLabel && (
-                        <span className="shrink-0 font-mono text-xs tabular-nums text-[#8a9a92]">
+                        <span className="shrink-0 font-mono text-xs tabular-nums text-[#8a9a92] transition-colors duration-200 group-hover:text-[#b5c2bb]">
                           {project.yearLabel}
                         </span>
                       )}
                     </div>
-                    <h3 className="mt-4 text-2xl font-bold tracking-tight text-[#f3f5ef]">
+                    <h3 className="mt-4 text-2xl font-bold tracking-tight text-[#f3f5ef] transition-colors duration-200 group-hover:text-white">
                       {project.title}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-[#a7b4ad]">

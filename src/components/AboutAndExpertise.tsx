@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { EXPERTISE_ITEMS, PROFILE } from '../data/portfolio';
 import {
@@ -12,6 +13,7 @@ interface AboutSectionProps {
 }
 
 export function AboutSection({ onNavigate }: AboutSectionProps) {
+  const [aboutPortraitFailed, setAboutPortraitFailed] = useState(false);
   return (
     <section id="about" className="mx-auto max-w-[1160px] px-5 py-16 sm:px-6 sm:py-20">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -79,35 +81,55 @@ export function AboutSection({ onNavigate }: AboutSectionProps) {
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('/work')}
+              onClick={() => onNavigate('/credentials')}
               className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] bg-[#111a19] px-5 py-2.5 text-sm font-semibold text-[#f3f5ef] hover:border-[#c9f36a] hover:text-[#c9f36a] cursor-pointer whitespace-nowrap"
             >
-              View selected work
+              View attached certificates
             </button>
             <button
               type="button"
-              onClick={() => onNavigate('/collaborate')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] px-5 py-2.5 text-sm font-semibold text-[#c9f36a] hover:border-[#c9f36a] cursor-pointer whitespace-nowrap"
+              onClick={() => onNavigate('/work')}
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] px-5 py-2.5 text-sm font-semibold text-[#8ee0c1] hover:border-[#8ee0c1] cursor-pointer whitespace-nowrap"
             >
-              Schedule or inquire
+              View selected work
             </button>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-8 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-6 sm:p-7 lg:col-span-5">
           <div>
-            <blockquote className="font-display text-2xl font-bold leading-snug tracking-tight text-[#f3f5ef]">
+            {!aboutPortraitFailed && (
+              <div className="mb-6 aspect-[16/10] w-full overflow-hidden rounded-xl border border-[rgba(225,242,230,0.12)] bg-[#0b1010]">
+                <img
+                  src={PROFILE.portraitUrl}
+                  alt="Muodili Sopuluchukwu Jesse (Jesse Modric) in formal attire at University of Nigeria"
+                  referrerPolicy="no-referrer"
+                  onError={() => setAboutPortraitFailed(true)}
+                  className="h-full w-full object-cover object-[56%_22%]"
+                />
+              </div>
+            )}
+            <blockquote className="font-display text-xl font-bold leading-snug tracking-tight text-[#f3f5ef] sm:text-2xl">
               “Technology is most powerful when people can understand it, use it, and build with it.”
             </blockquote>
-            <p className="mt-4 text-xs font-medium text-[#a7b4ad]">
+            <p className="mt-3 text-xs font-medium text-[#a7b4ad]">
               Builder &amp; Educator Philosophy
             </p>
           </div>
 
           <div className="mt-8 border-t border-[rgba(225,242,230,0.12)] pt-5">
-            <p className="text-xs font-semibold text-[#c9f36a]">
-              Certifications &amp; Core Training
-            </p>
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#c9f36a]">
+                Certifications &amp; Core Training
+              </p>
+              <button
+                type="button"
+                onClick={() => onNavigate('/credentials')}
+                className="text-xs font-semibold text-[#8ee0c1] hover:text-[#c9f36a] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap"
+              >
+                Inspect certificates →
+              </button>
+            </div>
             <p className="mt-2 text-sm leading-relaxed text-[#d7e1db]">
               {PROFILE.certifications.join(' · ')}
             </p>

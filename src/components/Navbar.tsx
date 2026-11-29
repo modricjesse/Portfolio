@@ -10,8 +10,8 @@ interface NavbarProps {
 
 const DESKTOP_NAV_ITEMS: { label: string; path: PagePath }[] = [
   { label: 'About', path: '/about' },
-  { label: 'Expertise', path: '/expertise' },
   { label: 'Work', path: '/work' },
+  { label: 'Credentials', path: '/credentials' },
   { label: 'AI Lab', path: '/ai-lab' },
   { label: 'Journey', path: '/journey' },
 ];
@@ -25,6 +25,7 @@ const MOBILE_NAV_ITEMS: { label: string; path: PagePath }[] = [
   { label: 'Journey', path: '/journey' },
   { label: 'AI Lab', path: '/ai-lab' },
   { label: 'Web3 Hub', path: '/web3-hub' },
+  { label: 'Credentials', path: '/credentials' },
   { label: 'Playground', path: '/playground' },
   { label: 'Collaborate', path: '/collaborate' },
 ];

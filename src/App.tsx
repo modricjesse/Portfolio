@@ -13,6 +13,7 @@ import {
 import { AiLabPage } from './components/AiLabPage';
 import { Web3HubPage } from './components/Web3HubPage';
 import { PlaygroundPage, type PrefillInquiryDraft } from './components/PlaygroundPage';
+import { CredentialsPage } from './components/CredentialsPage';
 import { CollaborateHub } from './components/CollaborateHub';
 import { PageHeaderBanner } from './components/PageHeaderBanner';
 import { PROFILE, SELECTED_PROJECTS } from './data/portfolio';
@@ -123,17 +124,21 @@ function PortfolioShell() {
     [githubProjects, customProjects],
   );
 
+  const showToast = useCallback((message: string) => {
+    setToastMessage(message);
+    window.setTimeout(() => {
+      setToastMessage((curr) => (curr === message ? null : curr));
+    }, 2400);
+  }, []);
+
   const handleCopyEmail = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
-      setToastMessage(`Copied ${PROFILE.email}`);
+      showToast(`Copied ${PROFILE.email}`);
     } catch {
-      setToastMessage(PROFILE.email);
+      showToast(PROFILE.email);
     }
-    window.setTimeout(() => {
-      setToastMessage((curr) => (curr ? null : curr));
-    }, 2400);
-  }, []);
+  }, [showToast]);
 
   return (
     <div className="flex min-h-screen flex-col bg-[#0b1010] text-[#f3f5ef]">
@@ -226,6 +231,10 @@ function PortfolioShell() {
 
         {currentPath === '/web3-hub' && (
           <Web3HubPage onNavigate={navigate} onOpenPillarWork={openPillarWork} />
+        )}
+
+        {currentPath === '/credentials' && (
+          <CredentialsPage onNavigate={navigate} onNotify={showToast} />
         )}
 
         {currentPath === '/playground' && (

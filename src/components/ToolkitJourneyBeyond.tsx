@@ -191,14 +191,24 @@ export function JourneyBeyondSection({ onNavigate }: JourneyBeyondSectionProps) 
           </div>
 
           <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(225,242,230,0.12)] pt-6">
-            <button
-              type="button"
-              onClick={() => onNavigate('/work')}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] bg-[#111a19] px-5 py-2.5 text-sm font-semibold text-[#f3f5ef] hover:border-[#c9f36a] hover:text-[#c9f36a] cursor-pointer"
-            >
-              Explore selected work
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('/work')}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] bg-[#111a19] px-5 py-2.5 text-sm font-semibold text-[#f3f5ef] hover:border-[#c9f36a] hover:text-[#c9f36a] cursor-pointer"
+              >
+                Explore selected work
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/credentials')}
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] bg-[#111a19] px-5 py-2.5 text-sm font-semibold text-[#8ee0c1] hover:border-[#c9f36a] hover:text-[#c9f36a] cursor-pointer"
+              >
+                View attached certificates
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => onNavigate('/collaborate')}

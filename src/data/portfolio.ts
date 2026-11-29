@@ -5,6 +5,7 @@ export const PROFILE = {
   shortName: 'Jesse Modric',
   handle: '@modricjesse',
   email: 'modricjesse@gmail.com',
+  portraitUrl: '/assets/aistudio/358A9272_53ee06e1.jpg',
   locationLine: 'Enugu → Lagos (Dec 2026)',
   eyebrow: 'Builder · AI Educator · Web3 Strategist',
   headlineTop: 'Building what’s next.',

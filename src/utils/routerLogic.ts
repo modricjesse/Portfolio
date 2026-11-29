@@ -7,6 +7,7 @@ export type PagePath =
   | '/journey'
   | '/ai-lab'
   | '/web3-hub'
+  | '/credentials'
   | '/playground'
   | '/collaborate';
 
@@ -84,10 +85,18 @@ export const PORTFOLIO_PAGES: readonly PageConfig[] = [
       'Interactive Busha, CoW DAO, 0G Labs & Pharos explainers paired with a crypto-security self-check.',
   },
   {
+    path: '/credentials',
+    navLabel: 'Credentials',
+    pageTitle: 'Credentials & Certificates — Jesse Modric',
+    eyebrow: '08. Verified Dossier & Certificates',
+    summary:
+      'Official academic, professional, volunteer, and civil certificates mapped directly to every website qualification.',
+  },
+  {
     path: '/playground',
     navLabel: 'Playground',
     pageTitle: 'Interactive Playground — Jesse Modric',
-    eyebrow: '08. Estimator & Trivia',
+    eyebrow: '09. Estimator & Trivia',
     summary:
       'Build a tailored project brief in seconds or test your instincts in the football & engineering trivia quiz.',
   },
@@ -95,7 +104,7 @@ export const PORTFOLIO_PAGES: readonly PageConfig[] = [
     path: '/collaborate',
     navLabel: 'Collaborate',
     pageTitle: 'Collaborate & Analytics — Jesse Modric',
-    eyebrow: '09. Workspace, Stats & Calendar',
+    eyebrow: '10. Workspace, Stats & Calendar',
     summary:
       'Live GitHub contribution analytics, Google Calendar booking, tracked inquiries, and peer endorsements.',
   },

@@ -22,14 +22,14 @@ export function HomeDirectorySection({ onNavigate }: HomeDirectorySectionProps) 
       <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
           <p className="text-xs font-bold tracking-wide text-[#c9f36a]">
-            Navigate the Portfolio
+            Navigating The Portfolio
           </p>
           <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#f3f5ef] sm:text-4xl text-balance">
             Dedicated pages for every discipline.
           </h2>
         </div>
         <p className="max-w-md text-sm leading-relaxed text-[#a7b4ad]">
-          Choose any section below to open its full dedicated page — from background and capabilities to live GitHub builds, stack, timeline, and Google Calendar booking.
+          Choose any section below to jump straight into its full page — from AI RAG labs, Web3 threads, and the interactive brief builder to live GitHub builds and Google Calendar scheduling.
         </p>
       </div>
 

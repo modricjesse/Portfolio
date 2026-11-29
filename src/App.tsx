@@ -10,6 +10,9 @@ import {
   JourneyBeyondSection,
   ToolkitSection,
 } from './components/ToolkitJourneyBeyond';
+import { AiLabPage } from './components/AiLabPage';
+import { Web3HubPage } from './components/Web3HubPage';
+import { PlaygroundPage, type PrefillInquiryDraft } from './components/PlaygroundPage';
 import { CollaborateHub } from './components/CollaborateHub';
 import { PageHeaderBanner } from './components/PageHeaderBanner';
 import { PROFILE, SELECTED_PROJECTS } from './data/portfolio';
@@ -37,6 +40,9 @@ function PortfolioShell() {
   const [githubLoading, setGithubLoading] = useState<boolean>(true);
   const [githubError, setGithubError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [prefillInquiry, setPrefillInquiry] = useState<PrefillInquiryDraft | null>(
+    null,
+  );
 
   const navigate = useCallback((nextPath: PagePath) => {
     const normalized = normalizeRoutePath(nextPath);
@@ -51,6 +57,14 @@ function PortfolioShell() {
     (pillar: PillarKey) => {
       setActiveLens(pillar);
       navigate('/work');
+    },
+    [navigate],
+  );
+
+  const handleSendBriefToCollaborate = useCallback(
+    (draft: PrefillInquiryDraft) => {
+      setPrefillInquiry(draft);
+      navigate('/collaborate');
     },
     [navigate],
   );
@@ -206,11 +220,31 @@ function PortfolioShell() {
           <JourneyBeyondSection onNavigate={navigate} />
         )}
 
+        {currentPath === '/ai-lab' && (
+          <AiLabPage onNavigate={navigate} onOpenPillarWork={openPillarWork} />
+        )}
+
+        {currentPath === '/web3-hub' && (
+          <Web3HubPage onNavigate={navigate} onOpenPillarWork={openPillarWork} />
+        )}
+
+        {currentPath === '/playground' && (
+          <PlaygroundPage
+            onNavigate={navigate}
+            onSendBriefToCollaborate={handleSendBriefToCollaborate}
+          />
+        )}
+
         {currentPath === '/collaborate' && (
           <CollaborateHub
             onCopyEmail={handleCopyEmail}
             onCustomProjectsChange={setCustomProjects}
             onNavigate={navigate}
+            githubRepos={githubRepos}
+            githubLoading={githubLoading}
+            githubError={githubError}
+            onRetryGithub={() => void loadGithubRepos()}
+            prefillInquiry={prefillInquiry}
           />
         )}
       </main>

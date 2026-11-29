@@ -6,11 +6,14 @@ import {
   validateEndorsementInput,
   validateInquiryInput,
   validateProjectInput,
+  type GithubRepoDto,
   type PortfolioProject,
 } from '../utils/portfolioLogic';
 import type { PagePath } from '../utils/routerLogic';
 import { CalendarTab } from './CalendarTab';
+import { GithubStatsSummary } from './GithubStatsSummary';
 import { GoogleSignInButton } from './GoogleSignInButton';
+import type { PrefillInquiryDraft } from './PlaygroundPage';
 
 interface InquiryRecord {
   id: number;
@@ -49,6 +52,11 @@ interface CollaborateHubProps {
   onCopyEmail: () => void;
   onCustomProjectsChange: (projects: PortfolioProject[]) => void;
   onNavigate?: (path: PagePath) => void;
+  githubRepos?: GithubRepoDto[];
+  githubLoading?: boolean;
+  githubError?: string | null;
+  onRetryGithub?: () => void;
+  prefillInquiry?: PrefillInquiryDraft | null;
 }
 
 type HubTab = 'inquiries' | 'calendar' | 'endorsements' | 'projects';
@@ -57,6 +65,11 @@ export function CollaborateHub({
   onCopyEmail,
   onCustomProjectsChange,
   onNavigate,
+  githubRepos = [],
+  githubLoading = false,
+  githubError = null,
+  onRetryGithub,
+  prefillInquiry = null,
 }: CollaborateHubProps) {
   const {
     user,
@@ -188,6 +201,15 @@ export function CollaborateHub({
       setDataLoading(false);
     }
   }, [getIdToken, mapDbProjectsToPortfolio, onCustomProjectsChange, user]);
+
+  useEffect(() => {
+    if (prefillInquiry) {
+      setInqPillar(prefillInquiry.pillar);
+      setInqSubject(prefillInquiry.subject);
+      setInqMessage(prefillInquiry.message);
+      setActiveTab('inquiries');
+    }
+  }, [prefillInquiry]);
 
   useEffect(() => {
     if (user) {
@@ -461,11 +483,19 @@ export function CollaborateHub({
           </div>
         </div>
 
+        <GithubStatsSummary
+          repos={githubRepos}
+          loading={githubLoading}
+          error={githubError}
+          onRetry={onRetryGithub}
+          onViewRepositories={onNavigate ? () => onNavigate('/work') : undefined}
+        />
+
         <div className="rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-6 sm:p-8">
           <div className="flex flex-col gap-4 border-b border-[rgba(225,242,230,0.12)] pb-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-xs font-bold text-[#8ee0c1]">
-                07. Collaboration Workspace
+                09. Collaboration Workspace
               </p>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#f3f5ef]">
                 Inquiries, Calendar Scheduling, Endorsements &amp; Showcase

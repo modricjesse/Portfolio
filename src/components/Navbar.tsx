@@ -12,13 +12,20 @@ const DESKTOP_NAV_ITEMS: { label: string; path: PagePath }[] = [
   { label: 'About', path: '/about' },
   { label: 'Expertise', path: '/expertise' },
   { label: 'Work', path: '/work' },
-  { label: 'Toolkit', path: '/toolkit' },
+  { label: 'AI Lab', path: '/ai-lab' },
   { label: 'Journey', path: '/journey' },
 ];
 
 const MOBILE_NAV_ITEMS: { label: string; path: PagePath }[] = [
   { label: 'Home', path: '/' },
-  ...DESKTOP_NAV_ITEMS,
+  { label: 'About', path: '/about' },
+  { label: 'Expertise', path: '/expertise' },
+  { label: 'Work', path: '/work' },
+  { label: 'Toolkit', path: '/toolkit' },
+  { label: 'Journey', path: '/journey' },
+  { label: 'AI Lab', path: '/ai-lab' },
+  { label: 'Web3 Hub', path: '/web3-hub' },
+  { label: 'Playground', path: '/playground' },
   { label: 'Collaborate', path: '/collaborate' },
 ];
 

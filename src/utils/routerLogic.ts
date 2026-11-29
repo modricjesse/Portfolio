@@ -5,6 +5,9 @@ export type PagePath =
   | '/work'
   | '/toolkit'
   | '/journey'
+  | '/ai-lab'
+  | '/web3-hub'
+  | '/playground'
   | '/collaborate';
 
 export interface PageConfig {
@@ -46,7 +49,7 @@ export const PORTFOLIO_PAGES: readonly PageConfig[] = [
     pageTitle: 'Selected Work — Jesse Modric',
     eyebrow: '03. Projects & Repositories',
     summary:
-      'Featured builds, live @Modricjesse GitHub repositories, UNN thesis research, and Web3 campaigns.',
+      '12 featured case studies, live @Modricjesse GitHub repositories, UNN thesis research, and Web3 campaigns.',
   },
   {
     path: '/toolkit',
@@ -65,12 +68,36 @@ export const PORTFOLIO_PAGES: readonly PageConfig[] = [
       'Career timeline from Nsukka classrooms to Lagos 2026 alongside football stats, cooking, and outreach.',
   },
   {
+    path: '/ai-lab',
+    navLabel: 'AI Lab',
+    pageTitle: 'AI & RAG Lab — Jesse Modric',
+    eyebrow: '06. Interactive AI & DLI',
+    summary:
+      'Interactive RAG architecture simulator, prompt retrieval lab, and NVIDIA DLI workshop syllabus explorer.',
+  },
+  {
+    path: '/web3-hub',
+    navLabel: 'Web3 Hub',
+    pageTitle: 'Web3 & Busha Hub — Jesse Modric',
+    eyebrow: '07. Ecosystem Threads',
+    summary:
+      'Interactive Busha, CoW DAO, 0G Labs & Pharos explainers paired with a crypto-security self-check.',
+  },
+  {
+    path: '/playground',
+    navLabel: 'Playground',
+    pageTitle: 'Interactive Playground — Jesse Modric',
+    eyebrow: '08. Estimator & Trivia',
+    summary:
+      'Build a tailored project brief in seconds or test your instincts in the football & engineering trivia quiz.',
+  },
+  {
     path: '/collaborate',
     navLabel: 'Collaborate',
-    pageTitle: 'Collaborate & Schedule — Jesse Modric',
-    eyebrow: '06. Workspace & Calendar',
+    pageTitle: 'Collaborate & Analytics — Jesse Modric',
+    eyebrow: '09. Workspace, Stats & Calendar',
     summary:
-      'Submit tracked inquiries, schedule via Google Calendar, leave endorsements, and manage showcase entries.',
+      'Live GitHub contribution analytics, Google Calendar booking, tracked inquiries, and peer endorsements.',
   },
 ] as const;
 

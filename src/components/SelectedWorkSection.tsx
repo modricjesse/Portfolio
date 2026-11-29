@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
 import {
   filterAndSortProjects,
   getLensSummary,
@@ -8,7 +8,7 @@ import {
   type ProjectSourceFilter,
   type SortOrder,
 } from '../utils/portfolioLogic';
-import type { PagePath } from '../utils/routerLogic';
+import { normalizeRoutePath, type PagePath } from '../utils/routerLogic';
 
 interface SelectedWorkSectionProps {
   projects: PortfolioProject[];
@@ -34,16 +34,25 @@ export function SelectedWorkSection({
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
   const [sortOrder, setSortOrder] = useState<SortOrder>('relevance');
   const [sourceFilter, setSourceFilter] = useState<ProjectSourceFilter>('all');
+  const [searchQuery, setSearchQuery] = useState<string>('');
 
   const featuredCount = useMemo(
     () => projects.filter((project) => !project.isGithub && project.source !== 'github').length,
     [projects],
   );
 
-  const sortedProjects = useMemo(
-    () => filterAndSortProjects(projects, activeLens, sortOrder, sourceFilter),
-    [projects, activeLens, sortOrder, sourceFilter],
-  );
+  const sortedProjects = useMemo(() => {
+    const base = filterAndSortProjects(projects, activeLens, sortOrder, sourceFilter);
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(
+      (project) =>
+        project.title.toLowerCase().includes(q) ||
+        project.category.toLowerCase().includes(q) ||
+        project.summary.toLowerCase().includes(q) ||
+        project.tags.some((t) => t.toLowerCase().includes(q)),
+    );
+  }, [projects, activeLens, sortOrder, sourceFilter, searchQuery]);
   const lensSummary = getLensSummary(activeLens);
 
   useEffect(() => {
@@ -108,7 +117,7 @@ export function SelectedWorkSection({
                     <span className="text-[#9fb0a7]">Syncing GitHub…</span>
                   </>
                 )}
-                {(activeLens !== 'all' || sourceFilter !== 'all') && (
+                {(activeLens !== 'all' || sourceFilter !== 'all' || searchQuery.trim() !== '') && (
                   <>
                     <span aria-hidden="true" className="text-[#6b7b73]">
                       ·
@@ -118,6 +127,7 @@ export function SelectedWorkSection({
                       onClick={() => {
                         onResetLens();
                         setSourceFilter('all');
+                        setSearchQuery('');
                       }}
                       className="font-sans text-xs font-semibold text-[#a7b4ad] underline underline-offset-4 hover:text-[#c9f36a] cursor-pointer"
                     >
@@ -128,6 +138,21 @@ export function SelectedWorkSection({
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                <div className="relative">
+                  <Search
+                    className="pointer-events-none absolute top-1/2 left-3 h-3.5 w-3.5 -translate-y-1/2 text-[#9fb0a7]"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    aria-label="Search projects"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search title, tag, or stack…"
+                    className="min-h-[40px] w-52 rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#111a19] py-2 pr-3 pl-8 text-xs text-[#f3f5ef] placeholder:text-[#7f9087] focus:border-[#c9f36a] focus:outline-none"
+                  />
+                </div>
+
                 <div
                   role="group"
                   aria-label="Project source filter"
@@ -217,6 +242,7 @@ export function SelectedWorkSection({
               onClick={() => {
                 onResetLens();
                 setSourceFilter('all');
+                setSearchQuery('');
               }}
               className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#c9f36a] px-4 py-2 text-xs font-bold text-[#0b1010] cursor-pointer"
             >
@@ -305,10 +331,16 @@ export function SelectedWorkSection({
                             {project.linkLabel}
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </a>
-                        ) : project.linkHref === '#collaborate' ? (
+                        ) : project.linkHref === '#collaborate' || project.linkHref.startsWith('/') ? (
                           <button
                             type="button"
-                            onClick={() => onNavigate('/collaborate')}
+                            onClick={() =>
+                              onNavigate(
+                                project.linkHref === '#collaborate'
+                                  ? '/collaborate'
+                                  : normalizeRoutePath(project.linkHref),
+                              )
+                            }
                             className="inline-flex min-h-[40px] items-center gap-1 font-bold text-[#f3f5ef] hover:text-[#c9f36a] cursor-pointer"
                           >
                             {project.linkLabel}
@@ -419,12 +451,16 @@ export function SelectedWorkSection({
                   {selectedProject.linkLabel}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
-              ) : selectedProject.linkHref === '#collaborate' ? (
+              ) : selectedProject.linkHref === '#collaborate' || selectedProject.linkHref.startsWith('/') ? (
                 <button
                   type="button"
                   onClick={() => {
+                    const target =
+                      selectedProject.linkHref === '#collaborate'
+                        ? '/collaborate'
+                        : normalizeRoutePath(selectedProject.linkHref);
                     setSelectedProject(null);
-                    onNavigate('/collaborate');
+                    onNavigate(target);
                   }}
                   className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#c9f36a] px-4 py-2 text-xs font-bold text-[#0b1010] cursor-pointer"
                 >

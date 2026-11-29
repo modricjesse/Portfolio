@@ -39,6 +39,7 @@ interface DbProjectRecord {
   tags: string;
   linkLabel: string;
   linkUrl: string;
+  createdAt?: string;
 }
 
 interface CollaborateHubProps {
@@ -110,10 +111,18 @@ export function CollaborateHub({
           .map((t) => t.trim())
           .filter(Boolean),
         statusLabel: 'Custom entry',
+        date: row.createdAt ? row.createdAt.slice(0, 10) : new Date().toISOString().slice(0, 10),
+        yearLabel: row.createdAt
+          ? new Date(row.createdAt).toLocaleDateString('en-US', {
+              month: 'short',
+              year: 'numeric',
+            })
+          : 'New',
         linkLabel: row.linkLabel,
         linkHref: row.linkUrl,
         isExternal: row.linkUrl.startsWith('http'),
         isCustomDb: true,
+        source: 'custom',
       })),
     [],
   );

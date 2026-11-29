@@ -1,25 +1,46 @@
-import { useEffect, useState } from 'react';
-import { ArrowUpRight, X } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { ArrowUpRight, ChevronDown, X } from 'lucide-react';
 import {
-  filterProjectsByLens,
+  filterAndSortProjects,
   getLensSummary,
   type LensMode,
   type PortfolioProject,
+  type ProjectSourceFilter,
+  type SortOrder,
 } from '../utils/portfolioLogic';
 
 interface SelectedWorkSectionProps {
   projects: PortfolioProject[];
   activeLens: LensMode;
   onResetLens: () => void;
+  githubLoading?: boolean;
+  githubError?: string | null;
+  githubCount?: number;
+  onRetryGithub?: () => void;
 }
 
 export function SelectedWorkSection({
   projects,
   activeLens,
   onResetLens,
+  githubLoading = false,
+  githubError = null,
+  githubCount = 0,
+  onRetryGithub,
 }: SelectedWorkSectionProps) {
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
-  const filtered = filterProjectsByLens(projects, activeLens);
+  const [sortOrder, setSortOrder] = useState<SortOrder>('relevance');
+  const [sourceFilter, setSourceFilter] = useState<ProjectSourceFilter>('all');
+
+  const featuredCount = useMemo(
+    () => projects.filter((project) => !project.isGithub && project.source !== 'github').length,
+    [projects],
+  );
+
+  const sortedProjects = useMemo(
+    () => filterAndSortProjects(projects, activeLens, sortOrder, sourceFilter),
+    [projects, activeLens, sortOrder, sourceFilter],
+  );
   const lensSummary = getLensSummary(activeLens);
 
   useEffect(() => {
@@ -50,56 +71,161 @@ export function SelectedWorkSection({
               Practical outcomes.
             </h2>
           </div>
-          <div className="flex flex-col items-start gap-2.5 md:items-end">
+          <div className="flex flex-col items-start gap-3 md:items-end">
             <p className="max-w-md text-sm leading-relaxed text-[#a7b4ad] md:text-right">
-              Software builds, academic blockchain research, Busha &amp; Web3 campaigns, and university AI workshops.
+              Software builds, live GitHub repositories from{' '}
+              <a
+                href="https://github.com/Modricjesse"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#f3f5ef] underline underline-offset-4 hover:text-[#c9f36a]"
+              >
+                @Modricjesse
+              </a>
+              , academic research, Busha Web3 campaigns, and university AI workshops.
             </p>
-            <div
-              data-testid="visible-projects-count"
-              aria-live="polite"
-              className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-[#c9f36a] md:justify-end"
-            >
-              <span>{lensSummary.tag}</span>
-              <span aria-hidden="true" className="text-[#6b7b73]">
-                ·
-              </span>
-              <span className="font-semibold text-[#f3f5ef]">
-                {filtered.length} of {projects.length} {projects.length === 1 ? 'project' : 'projects'} visible
-              </span>
-              {activeLens !== 'all' && (
-                <>
-                  <span aria-hidden="true" className="text-[#6b7b73]">
-                    ·
-                  </span>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 md:justify-end">
+              <div
+                data-testid="visible-projects-count"
+                aria-live="polite"
+                className="flex flex-wrap items-center gap-2 font-mono text-xs tabular-nums text-[#c9f36a]"
+              >
+                <span>{lensSummary.tag}</span>
+                <span aria-hidden="true" className="text-[#6b7b73]">
+                  ·
+                </span>
+                <span className="font-semibold text-[#f3f5ef]">
+                  {sortedProjects.length} of {projects.length} {projects.length === 1 ? 'project' : 'projects'} visible
+                </span>
+                {githubLoading && (
+                  <>
+                    <span aria-hidden="true" className="text-[#6b7b73]">
+                      ·
+                    </span>
+                    <span className="text-[#9fb0a7]">Syncing GitHub…</span>
+                  </>
+                )}
+                {(activeLens !== 'all' || sourceFilter !== 'all') && (
+                  <>
+                    <span aria-hidden="true" className="text-[#6b7b73]">
+                      ·
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onResetLens();
+                        setSourceFilter('all');
+                      }}
+                      className="font-sans text-xs font-semibold text-[#a7b4ad] underline underline-offset-4 hover:text-[#c9f36a] cursor-pointer"
+                    >
+                      Reset filter
+                    </button>
+                  </>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3">
+                <div
+                  role="group"
+                  aria-label="Project source filter"
+                  className="inline-flex rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#111a19] p-1"
+                >
+                  {(
+                    [
+                      { id: 'all', label: `All (${projects.length})` },
+                      { id: 'featured', label: `Featured (${featuredCount})` },
+                      { id: 'github', label: `GitHub (${githubCount})` },
+                    ] as const
+                  ).map((tab) => {
+                    const selected = sourceFilter === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        data-testid={`source-filter-${tab.id}`}
+                        aria-pressed={selected}
+                        onClick={() => setSourceFilter(tab.id)}
+                        className={`min-h-[32px] rounded-md px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                          selected
+                            ? 'bg-[#c9f36a] text-[#0b1010]'
+                            : 'text-[#a7b4ad] hover:text-[#f3f5ef]'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <label
+                    htmlFor="project-sort-select"
+                    className="text-xs font-medium text-[#9fb0a7]"
+                  >
+                    Sort by
+                  </label>
+                  <div className="relative">
+                    <select
+                      id="project-sort-select"
+                      data-testid="project-sort-select"
+                      value={sortOrder}
+                      onChange={(e) => setSortOrder(e.target.value as SortOrder)}
+                      className="min-h-[40px] appearance-none rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#111a19] py-2 pr-8 pl-3 text-xs font-semibold text-[#f3f5ef] transition-colors hover:border-[rgba(201,243,106,0.45)] focus:border-[#c9f36a] focus:outline-none cursor-pointer"
+                    >
+                      <option value="relevance">Relevance</option>
+                      <option value="newest">Newest first</option>
+                      <option value="oldest">Oldest first</option>
+                    </select>
+                    <ChevronDown
+                      className="pointer-events-none absolute top-1/2 right-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[#9fb0a7]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </div>
+              </div>
+            </div>
+            {githubError && (
+              <div
+                role="status"
+                className="flex flex-wrap items-center gap-2 text-xs text-[#ff9b70]"
+              >
+                <span>{githubError}</span>
+                {onRetryGithub && (
                   <button
                     type="button"
-                    onClick={onResetLens}
-                    className="font-sans text-xs font-semibold text-[#a7b4ad] underline underline-offset-4 hover:text-[#c9f36a] cursor-pointer"
+                    onClick={onRetryGithub}
+                    className="font-semibold underline underline-offset-4 hover:text-[#c9f36a] cursor-pointer"
                   >
-                    Reset filter
+                    Retry sync
                   </button>
-                </>
-              )}
-            </div>
+                )}
+              </div>
+            )}
           </div>
         </div>
 
-        {filtered.length === 0 ? (
+        {sortedProjects.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-[rgba(225,242,230,0.13)] bg-[#111a19] p-10 text-center">
             <p className="text-base font-semibold text-[#f3f5ef]">
               No projects match this filter yet.
             </p>
             <button
               type="button"
-              onClick={onResetLens}
+              onClick={() => {
+                onResetLens();
+                setSourceFilter('all');
+              }}
               className="mt-4 inline-flex min-h-[40px] items-center rounded-lg bg-[#c9f36a] px-4 py-2 text-xs font-bold text-[#0b1010] cursor-pointer"
             >
               Show all projects
             </button>
           </div>
         ) : (
-          <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2">
-            {filtered.map((project) => {
+          <div
+            data-testid="projects-grid"
+            className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2"
+          >
+            {sortedProjects.map((project) => {
               const primaryPillar = project.pillars[0];
               const accentColor =
                 primaryPillar === 'build'
@@ -115,10 +241,17 @@ export function SelectedWorkSection({
                   className="flex flex-col justify-between rounded-2xl border border-[rgba(225,242,230,0.13)] bg-[#111a19] p-7 transition-colors duration-150 hover:border-[rgba(201,243,106,0.45)]"
                 >
                   <div>
-                    <p className={`text-xs font-bold tracking-wide ${accentColor}`}>
-                      {project.numberLabel}. {project.category}
-                      {project.isCustomDb ? ' · Cloud SQL' : ''}
-                    </p>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className={`text-xs font-bold tracking-wide ${accentColor}`}>
+                        {project.numberLabel}. {project.category}
+                        {project.isCustomDb ? ' · Cloud SQL' : ''}
+                      </p>
+                      {project.yearLabel && (
+                        <span className="shrink-0 font-mono text-xs tabular-nums text-[#8a9a92]">
+                          {project.yearLabel}
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-4 text-2xl font-bold tracking-tight text-[#f3f5ef]">
                       {project.title}
                     </h3>
@@ -141,24 +274,37 @@ export function SelectedWorkSection({
                         Case details
                       </button>
 
-                      {project.isExternal ? (
-                        <a
-                          href={project.linkHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex min-h-[40px] items-center gap-1 font-bold text-[#f3f5ef] hover:text-[#c9f36a]"
-                        >
-                          {project.linkLabel}
-                          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <a
-                          href={project.linkHref}
-                          className="inline-flex min-h-[40px] items-center gap-1 font-bold text-[#f3f5ef] hover:text-[#c9f36a]"
-                        >
-                          {project.linkLabel}
-                        </a>
-                      )}
+                      <div className="flex flex-wrap items-center gap-4">
+                        {project.secondaryLinkHref && project.secondaryLinkLabel && (
+                          <a
+                            href={project.secondaryLinkHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[40px] items-center gap-1 font-semibold text-[#8ee0c1] hover:text-[#c9f36a]"
+                          >
+                            {project.secondaryLinkLabel}
+                            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </a>
+                        )}
+                        {project.isExternal ? (
+                          <a
+                            href={project.linkHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[40px] items-center gap-1 font-bold text-[#f3f5ef] hover:text-[#c9f36a]"
+                          >
+                            {project.linkLabel}
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </a>
+                        ) : (
+                          <a
+                            href={project.linkHref}
+                            className="inline-flex min-h-[40px] items-center gap-1 font-bold text-[#f3f5ef] hover:text-[#c9f36a]"
+                          >
+                            {project.linkLabel}
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -185,6 +331,7 @@ export function SelectedWorkSection({
               <div>
                 <p className="text-xs font-bold text-[#c9f36a]">
                   {selectedProject.numberLabel}. {selectedProject.category}
+                  {selectedProject.yearLabel ? ` · ${selectedProject.yearLabel}` : ''}
                 </p>
                 <h3
                   id="project-modal-title"
@@ -233,6 +380,17 @@ export function SelectedWorkSection({
               >
                 Close
               </button>
+              {selectedProject.secondaryLinkHref && selectedProject.secondaryLinkLabel && (
+                <a
+                  href={selectedProject.secondaryLinkHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg border border-[rgba(201,243,106,0.45)] px-4 py-2 text-xs font-bold text-[#c9f36a] hover:bg-[#c9f36a]/10"
+                >
+                  {selectedProject.secondaryLinkLabel}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              )}
               {selectedProject.isExternal ? (
                 <a
                   href={selectedProject.linkHref}

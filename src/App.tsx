@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -8,16 +8,59 @@ import { SelectedWorkSection } from './components/SelectedWorkSection';
 import { ToolkitJourneyBeyond } from './components/ToolkitJourneyBeyond';
 import { CollaborateHub } from './components/CollaborateHub';
 import { PROFILE, SELECTED_PROJECTS } from './data/portfolio';
-import type { LensMode, PortfolioProject } from './utils/portfolioLogic';
+import {
+  mapGithubReposToPortfolio,
+  type GithubRepoDto,
+  type LensMode,
+  type PortfolioProject,
+} from './utils/portfolioLogic';
 
 function PortfolioShell() {
   const [activeLens, setActiveLens] = useState<LensMode>('all');
   const [customProjects, setCustomProjects] = useState<PortfolioProject[]>([]);
+  const [githubRepos, setGithubRepos] = useState<GithubRepoDto[]>([]);
+  const [githubLoading, setGithubLoading] = useState<boolean>(true);
+  const [githubError, setGithubError] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const loadGithubRepos = useCallback(async (signal?: AbortSignal) => {
+    setGithubLoading(true);
+    setGithubError(null);
+    try {
+      const response = await fetch('/api/github-repos', { signal });
+      if (!response.ok) {
+        throw new Error('Could not load repositories from GitHub.');
+      }
+      const data = (await response.json()) as { repos?: GithubRepoDto[] };
+      setGithubRepos(Array.isArray(data.repos) ? data.repos : []);
+    } catch (error: unknown) {
+      if (error instanceof DOMException && error.name === 'AbortError') {
+        return;
+      }
+      setGithubError(
+        error instanceof Error ? error.message : 'Could not load repositories from GitHub.',
+      );
+    } finally {
+      if (!signal?.aborted) {
+        setGithubLoading(false);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadGithubRepos(controller.signal);
+    return () => controller.abort();
+  }, [loadGithubRepos]);
+
+  const githubProjects = useMemo(
+    () => mapGithubReposToPortfolio(githubRepos, SELECTED_PROJECTS.length + 1),
+    [githubRepos],
+  );
+
   const allProjects = useMemo(
-    () => [...SELECTED_PROJECTS, ...customProjects],
-    [customProjects],
+    () => [...SELECTED_PROJECTS, ...githubProjects, ...customProjects],
+    [githubProjects, customProjects],
   );
 
   const handleCopyEmail = useCallback(async () => {
@@ -43,6 +86,10 @@ function PortfolioShell() {
           projects={allProjects}
           activeLens={activeLens}
           onResetLens={() => setActiveLens('all')}
+          githubLoading={githubLoading}
+          githubError={githubError}
+          githubCount={githubProjects.length}
+          onRetryGithub={() => void loadGithubRepos()}
         />
         <ToolkitJourneyBeyond activeLens={activeLens} />
         <CollaborateHub

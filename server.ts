@@ -1,7 +1,6 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import path from 'path';
-import { createServer as createViteServer } from 'vite';
 import { requireAuth, type AuthRequest } from './src/middleware/auth.ts';
 import { getOrCreateUser } from './src/db/users.ts';
 import {
@@ -19,9 +18,96 @@ import {
   validateEndorsementInput,
   validateInquiryInput,
   validateProjectInput,
+  type GithubRepoDto,
 } from './src/utils/portfolioLogic.ts';
 
 dotenv.config();
+
+const GITHUB_USERNAME = 'Modricjesse';
+const GITHUB_CACHE_TTL_MS = 5 * 60 * 1000;
+
+interface GithubCacheEntry {
+  fetchedAt: number;
+  repos: GithubRepoDto[];
+}
+
+let githubReposCache: GithubCacheEntry | null = null;
+
+interface RawGithubRepo {
+  id: number;
+  name: string;
+  full_name: string;
+  description: string | null;
+  html_url: string;
+  homepage: string | null;
+  language: string | null;
+  topics?: string[];
+  fork: boolean;
+  archived: boolean;
+  stargazers_count: number;
+  forks_count: number;
+  pushed_at: string;
+  updated_at?: string;
+  created_at: string;
+}
+
+async function fetchModricjesseGithubRepos(): Promise<{
+  repos: GithubRepoDto[];
+  cached: boolean;
+}> {
+  const now = Date.now();
+  if (githubReposCache && now - githubReposCache.fetchedAt < GITHUB_CACHE_TTL_MS) {
+    return { repos: githubReposCache.repos, cached: true };
+  }
+
+  const headers: Record<string, string> = {
+    Accept: 'application/vnd.github+json',
+    'User-Agent': 'jesse-modric-portfolio',
+  };
+  const token = process.env.GITHUB_TOKEN?.trim();
+  if (token) {
+    headers.Authorization = `Bearer ${token}`;
+  }
+
+  const response = await fetch(
+    `https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100&sort=pushed`,
+    { headers },
+  );
+
+  if (!response.ok) {
+    if (githubReposCache) {
+      return { repos: githubReposCache.repos, cached: true };
+    }
+    throw new Error(`GitHub API responded with status ${response.status}.`);
+  }
+
+  const raw = (await response.json()) as unknown;
+  if (!Array.isArray(raw)) {
+    throw new Error('Unexpected response format from GitHub API.');
+  }
+
+  const repos: GithubRepoDto[] = (raw as RawGithubRepo[])
+    .filter((item) => item && typeof item.id === 'number' && typeof item.name === 'string')
+    .map((item) => ({
+      id: item.id,
+      name: item.name,
+      fullName: String(item.full_name ?? `${GITHUB_USERNAME}/${item.name}`),
+      description: typeof item.description === 'string' ? item.description : null,
+      htmlUrl: String(item.html_url ?? ''),
+      homepage: typeof item.homepage === 'string' && item.homepage.trim() ? item.homepage.trim() : null,
+      language: typeof item.language === 'string' && item.language.trim() ? item.language.trim() : null,
+      topics: Array.isArray(item.topics) ? item.topics.filter((t) => typeof t === 'string') : [],
+      fork: Boolean(item.fork),
+      archived: Boolean(item.archived),
+      stargazersCount: Number(item.stargazers_count ?? 0),
+      forksCount: Number(item.forks_count ?? 0),
+      pushedAt: String(item.pushed_at ?? item.updated_at ?? ''),
+      createdAt: String(item.created_at ?? ''),
+    }));
+
+  githubReposCache = { fetchedAt: now, repos };
+  return { repos, cached: false };
+}
 
 async function startServer() {
   const app = express();
@@ -31,6 +117,23 @@ async function startServer() {
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.get('/api/github-repos', async (_req, res) => {
+    try {
+      const { repos, cached } = await fetchModricjesseGithubRepos();
+      res.json({
+        username: GITHUB_USERNAME,
+        profileUrl: `https://github.com/${GITHUB_USERNAME}`,
+        repos,
+        cached,
+      });
+    } catch (error: unknown) {
+      console.error('GitHub repository fetch failed:', error);
+      res.status(502).json({
+        error: 'Unable to sync GitHub repositories right now.',
+      });
+    }
   });
 
   app.get('/api/me', requireAuth, async (req: AuthRequest, res) => {
@@ -282,6 +385,7 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

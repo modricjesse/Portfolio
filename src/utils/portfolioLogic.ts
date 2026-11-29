@@ -1,5 +1,24 @@
 export type LensMode = 'all' | 'build' | 'ai' | 'web3';
 export type PillarKey = 'build' | 'ai' | 'web3';
+export type SortOrder = 'relevance' | 'newest' | 'oldest';
+export type ProjectSourceFilter = 'all' | 'featured' | 'github';
+
+export interface GithubRepoDto {
+  id: number;
+  name: string;
+  fullName: string;
+  description: string | null;
+  htmlUrl: string;
+  homepage: string | null;
+  language: string | null;
+  topics: string[];
+  fork: boolean;
+  archived: boolean;
+  stargazersCount: number;
+  forksCount: number;
+  pushedAt: string;
+  createdAt: string;
+}
 
 export interface PortfolioProject {
   id: string;
@@ -11,11 +30,18 @@ export interface PortfolioProject {
   deliverables: string[];
   pillars: PillarKey[];
   tags: string[];
+  date?: string;
+  yearLabel?: string;
   statusLabel: string;
   linkLabel: string;
   linkHref: string;
+  secondaryLinkLabel?: string;
+  secondaryLinkHref?: string;
   isExternal?: boolean;
   isCustomDb?: boolean;
+  isGithub?: boolean;
+  isFork?: boolean;
+  source?: 'featured' | 'github' | 'custom';
   dbId?: number;
 }
 
@@ -47,6 +73,145 @@ export function getLensSummary(lens: LensMode): LensSummary {
   return LENS_SUMMARIES[lens];
 }
 
+export function sanitizeHttpUrl(url: string | null | undefined): string | null {
+  if (!url) return null;
+  const trimmed = url.trim();
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+export function classifyGithubRepoPillars(repo: GithubRepoDto): PillarKey[] {
+  const haystack = [
+    repo.name,
+    repo.description ?? '',
+    repo.language ?? '',
+    ...(repo.topics ?? []),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  const pillars: PillarKey[] = ['build'];
+
+  if (
+    /\b(web3|blockchain|solana|stellar|soroban|rwa|tokeniz|crypto|defi|dao|rust)\b/.test(
+      haystack,
+    )
+  ) {
+    pillars.push('web3');
+  }
+
+  if (
+    /\b(ai|ml|rag|llm|agent|agents|neural|deep[- ]?learning|python|nvidia)\b/.test(
+      haystack,
+    )
+  ) {
+    pillars.push('ai');
+  }
+
+  return pillars;
+}
+
+function formatMonthYear(isoDate: string | undefined): string | undefined {
+  if (!isoDate) return undefined;
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return undefined;
+  return parsed.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+export function mapGithubReposToPortfolio(
+  repos: GithubRepoDto[],
+  startNumber = 7,
+): PortfolioProject[] {
+  return repos.map((repo, index) => {
+    const safeRepoUrl = sanitizeHttpUrl(repo.htmlUrl) ?? 'https://github.com/Modricjesse';
+    const safeHomepageUrl = sanitizeHttpUrl(repo.homepage);
+    const formattedPushDate = repo.pushedAt ? repo.pushedAt.slice(0, 10) : undefined;
+    const yearLabel = formatMonthYear(repo.pushedAt);
+    const kindLabel = repo.fork ? 'GitHub Fork' : 'GitHub Repository';
+    const category = repo.language ? `${kindLabel} · ${repo.language}` : kindLabel;
+
+    const summary =
+      repo.description && repo.description.trim().length > 0
+        ? repo.description.trim()
+        : `Public ${repo.fork ? 'forked ' : ''}repository${
+            repo.language ? ` written in ${repo.language}` : ''
+          } on GitHub (${repo.fullName})${
+            safeHomepageUrl ? ' with a live deployment link' : ''
+          }.`;
+
+    const deliverables: string[] = [
+      `Repository: ${repo.fullName}`,
+      `Type: ${repo.fork ? 'Forked GitHub repository' : 'Original GitHub repository'}`,
+      `Primary language: ${repo.language ?? 'Multi-language / Config'}`,
+      ...(formattedPushDate ? [`Last pushed: ${formattedPushDate}`] : []),
+      ...(safeHomepageUrl ? [`Live URL: ${safeHomepageUrl}`] : []),
+    ];
+
+    const tagSet = new Set<string>();
+    if (repo.language) tagSet.add(repo.language);
+    for (const topic of repo.topics ?? []) {
+      if (topic.trim()) tagSet.add(topic.trim());
+      if (tagSet.size >= 4) break;
+    }
+    tagSet.add(repo.fork ? 'Fork' : 'Source');
+    tagSet.add('GitHub');
+
+    const pillars = classifyGithubRepoPillars(repo);
+
+    return {
+      id: `github-${repo.id}`,
+      numberLabel: String(startNumber + index).padStart(2, '0'),
+      category,
+      title: repo.name,
+      summary,
+      details: `${summary} Synced live from github.com/${repo.fullName}${
+        repo.stargazersCount > 0 ? ` (${repo.stargazersCount} stars)` : ''
+      }.`,
+      deliverables,
+      pillars,
+      tags: Array.from(tagSet),
+      date: formattedPushDate,
+      yearLabel,
+      statusLabel: repo.fork ? 'GitHub Fork' : 'GitHub Repo',
+      linkLabel: 'View on GitHub',
+      linkHref: safeRepoUrl,
+      secondaryLinkLabel:
+        safeHomepageUrl && safeHomepageUrl !== safeRepoUrl ? 'Live app' : undefined,
+      secondaryLinkHref:
+        safeHomepageUrl && safeHomepageUrl !== safeRepoUrl ? safeHomepageUrl : undefined,
+      isExternal: true,
+      isGithub: true,
+      isFork: repo.fork,
+      source: 'github',
+    };
+  });
+}
+
+export function filterProjectsBySource(
+  projects: PortfolioProject[],
+  sourceFilter: ProjectSourceFilter,
+): PortfolioProject[] {
+  if (sourceFilter === 'all') {
+    return projects;
+  }
+  if (sourceFilter === 'github') {
+    return projects.filter((project) => project.isGithub || project.source === 'github');
+  }
+  return projects.filter((project) => !project.isGithub && project.source !== 'github');
+}
+
 export function filterProjectsByLens(
   projects: PortfolioProject[],
   lens: LensMode,
@@ -55,6 +220,63 @@ export function filterProjectsByLens(
     return projects;
   }
   return projects.filter((project) => project.pillars.includes(lens));
+}
+
+function parseProjectTimestamp(dateStr: string | undefined, fallback: number): number {
+  if (!dateStr) return fallback;
+  const parsed = Date.parse(dateStr);
+  return Number.isNaN(parsed) ? fallback : parsed;
+}
+
+export function sortProjects(
+  projects: PortfolioProject[],
+  sortOrder: SortOrder,
+  activeLens: LensMode = 'all',
+): PortfolioProject[] {
+  const indexed = projects.map((project, index) => ({ project, index }));
+
+  if (sortOrder === 'newest') {
+    indexed.sort((a, b) => {
+      const diff =
+        parseProjectTimestamp(b.project.date, 0) -
+        parseProjectTimestamp(a.project.date, 0);
+      return diff !== 0 ? diff : a.index - b.index;
+    });
+    return indexed.map((entry) => entry.project);
+  }
+
+  if (sortOrder === 'oldest') {
+    indexed.sort((a, b) => {
+      const diff =
+        parseProjectTimestamp(a.project.date, Number.MAX_SAFE_INTEGER) -
+        parseProjectTimestamp(b.project.date, Number.MAX_SAFE_INTEGER);
+      return diff !== 0 ? diff : a.index - b.index;
+    });
+    return indexed.map((entry) => entry.project);
+  }
+
+  // Relevance: in 'all' mode preserve curated priority order; in a specific lens rank primary pillar matches ahead of secondary matches
+  if (activeLens !== 'all') {
+    indexed.sort((a, b) => {
+      const aRank = a.project.pillars.indexOf(activeLens);
+      const bRank = b.project.pillars.indexOf(activeLens);
+      const aScore = aRank === -1 ? Number.MAX_SAFE_INTEGER : aRank;
+      const bScore = bRank === -1 ? Number.MAX_SAFE_INTEGER : bRank;
+      return aScore !== bScore ? aScore - bScore : a.index - b.index;
+    });
+  }
+
+  return indexed.map((entry) => entry.project);
+}
+
+export function filterAndSortProjects(
+  projects: PortfolioProject[],
+  activeLens: LensMode,
+  sortOrder: SortOrder,
+  sourceFilter: ProjectSourceFilter = 'all',
+): PortfolioProject[] {
+  const bySource = filterProjectsBySource(projects, sourceFilter);
+  return sortProjects(filterProjectsByLens(bySource, activeLens), sortOrder, activeLens);
 }
 
 export function isPillarHighlighted(

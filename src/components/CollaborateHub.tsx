@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { ArrowUpRight, Copy, LogIn, LogOut, Trash2 } from 'lucide-react';
+import { ArrowUpRight, Copy, LogOut, Trash2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { PROFILE } from '../data/portfolio';
 import {
@@ -8,6 +8,9 @@ import {
   validateProjectInput,
   type PortfolioProject,
 } from '../utils/portfolioLogic';
+import type { PagePath } from '../utils/routerLogic';
+import { CalendarTab } from './CalendarTab';
+import { GoogleSignInButton } from './GoogleSignInButton';
 
 interface InquiryRecord {
   id: number;
@@ -45,16 +48,28 @@ interface DbProjectRecord {
 interface CollaborateHubProps {
   onCopyEmail: () => void;
   onCustomProjectsChange: (projects: PortfolioProject[]) => void;
+  onNavigate?: (path: PagePath) => void;
 }
 
-type HubTab = 'inquiries' | 'endorsements' | 'projects';
+type HubTab = 'inquiries' | 'calendar' | 'endorsements' | 'projects';
 
 export function CollaborateHub({
   onCopyEmail,
   onCustomProjectsChange,
+  onNavigate,
 }: CollaborateHubProps) {
-  const { user, authReady, authBusy, authError, signInWithGoogle, signOutUser, getIdToken } =
-    useAuth();
+  const {
+    user,
+    authReady,
+    authBusy,
+    authError,
+    calendarAccessToken,
+    signInWithGoogle,
+    connectGoogleCalendar,
+    clearCalendarAccessToken,
+    signOutUser,
+    getIdToken,
+  } = useAuth();
 
   const [activeTab, setActiveTab] = useState<HubTab>('inquiries');
   const [dataLoading, setDataLoading] = useState(false);
@@ -398,16 +413,16 @@ export function CollaborateHub({
   return (
     <section
       id="collaborate"
-      className="border-t border-[rgba(225,242,230,0.13)] py-20"
+      className="py-16 sm:py-20"
     >
       <div className="mx-auto max-w-[1160px] px-5 sm:px-6 space-y-10">
         <div className="rounded-3xl bg-[#c9f36a] p-8 text-[#0b1010] sm:p-12 lg:p-14">
           <p className="text-xs font-bold uppercase tracking-wider text-[#26351b]">
             Available for builds, workshops &amp; Web3 strategy
           </p>
-          <h2 className="mt-3 max-w-2xl text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl text-balance">
+          <h1 className="mt-3 max-w-2xl text-4xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl text-balance">
             Let’s make something meaningful.
-          </h2>
+          </h1>
           <p className="mt-4 max-w-xl text-sm font-medium leading-relaxed text-[#26351b] sm:text-base">
             Whether you need a frontend prototype shipped, an AI workshop delivered, or a Web3 narrative that actually converts — reach out directly or sign in below to track inquiries.
           </p>
@@ -453,20 +468,16 @@ export function CollaborateHub({
                 07. Collaboration Workspace
               </p>
               <h3 className="mt-1 text-2xl font-bold tracking-tight text-[#f3f5ef]">
-                Inquiries, Peer Endorsements &amp; Custom Showcase
+                Inquiries, Calendar Scheduling, Endorsements &amp; Showcase
               </h3>
             </div>
 
             {authReady && !user && (
-              <button
-                type="button"
-                onClick={signInWithGoogle}
+              <GoogleSignInButton
+                onClick={() => void signInWithGoogle()}
                 disabled={authBusy}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#c9f36a] px-5 py-2.5 text-sm font-bold text-[#0b1010] transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer whitespace-nowrap shrink-0"
-              >
-                <LogIn className="h-4 w-4" aria-hidden="true" />
-                {authBusy ? 'Signing in…' : 'Sign in with Google'}
-              </button>
+                label={authBusy ? 'Signing in…' : 'Sign in with Google'}
+              />
             )}
 
             {user && (
@@ -520,7 +531,7 @@ export function CollaborateHub({
           )}
 
           {!user ? (
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
               <div>
                 <h4 className="text-sm font-bold text-[#c9f36a]">Tracked Project Inquiries</h4>
                 <p className="mt-1.5 text-sm text-[#a7b4ad]">
@@ -528,7 +539,13 @@ export function CollaborateHub({
                 </p>
               </div>
               <div>
-                <h4 className="text-sm font-bold text-[#8ee0c1]">Verified Endorsements</h4>
+                <h4 className="text-sm font-bold text-[#8ee0c1]">Google Calendar Scheduling</h4>
+                <p className="mt-1.5 text-sm text-[#a7b4ad]">
+                  Check free/busy availability, review upcoming sessions, and book or reschedule collaboration calls directly on Google Calendar.
+                </p>
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-[#c9f36a]">Verified Endorsements</h4>
                 <p className="mt-1.5 text-sm text-[#a7b4ad]">
                   Collaborators from UNN, RunTechSpace, Busha, or client teams can post and manage verified notes.
                 </p>
@@ -550,6 +567,7 @@ export function CollaborateHub({
                 {(
                   [
                     { id: 'inquiries', label: `Inquiries (${inquiries.length})` },
+                    { id: 'calendar', label: 'Google Calendar' },
                     { id: 'endorsements', label: `Endorsements (${endorsements.length})` },
                     { id: 'projects', label: `Custom Projects (${dbProjects.length})` },
                   ] as const
@@ -712,6 +730,15 @@ export function CollaborateHub({
                         )}
                       </div>
                     </div>
+                  )}
+
+                  {activeTab === 'calendar' && (
+                    <CalendarTab
+                      calendarAccessToken={calendarAccessToken}
+                      authBusy={authBusy}
+                      onConnectCalendar={connectGoogleCalendar}
+                      onTokenExpired={clearCalendarAccessToken}
+                    />
                   )}
 
                   {activeTab === 'endorsements' && (
@@ -959,9 +986,20 @@ export function CollaborateHub({
                       </form>
 
                       <div className="lg:col-span-6">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-[#9fb0a7]">
-                          Saved Custom Projects
-                        </h4>
+                        <div className="flex items-center justify-between gap-3">
+                          <h4 className="text-xs font-bold uppercase tracking-wider text-[#9fb0a7]">
+                            Saved Custom Projects
+                          </h4>
+                          {onNavigate && (
+                            <button
+                              type="button"
+                              onClick={() => onNavigate('/work')}
+                              className="text-xs font-bold text-[#c9f36a] hover:underline underline-offset-4 cursor-pointer"
+                            >
+                              View in Selected Work →
+                            </button>
+                          )}
+                        </div>
                         {dbProjects.length === 0 ? (
                           <p className="mt-3 text-sm text-[#a7b4ad]">
                             No custom entries saved yet. Add a project to see it in Selected Work.

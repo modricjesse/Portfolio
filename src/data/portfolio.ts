@@ -137,8 +137,8 @@ export const SELECTED_PROJECTS: PortfolioProject[] = [
     date: '2026-11-20',
     yearLabel: 'Nov 2026',
     statusLabel: 'Interactive full-stack hub',
-    linkLabel: 'Switch Portfolio Lens',
-    linkHref: '#lens',
+    linkLabel: 'Explore Expertise',
+    linkHref: '/expertise',
     isExternal: false,
   },
   {
@@ -161,7 +161,7 @@ export const SELECTED_PROJECTS: PortfolioProject[] = [
     yearLabel: 'Jul 2024',
     statusLabel: 'Academic research',
     linkLabel: 'Request thesis brief',
-    linkHref: '#collaborate',
+    linkHref: '/collaborate?topic=build',
     isExternal: false,
   },
   {
@@ -230,7 +230,7 @@ export const SELECTED_PROJECTS: PortfolioProject[] = [
     yearLabel: 'May 2025',
     statusLabel: 'Available for collabs',
     linkLabel: 'Book a project',
-    linkHref: '#collaborate',
+    linkHref: '/collaborate?topic=web3',
     isExternal: false,
   },
 ];

@@ -1,11 +1,27 @@
 import { ArrowDownRight, ArrowUpRight, Copy } from 'lucide-react';
 import { HERO_PILLARS, PROFILE } from '../data/portfolio';
+import type { PillarKey } from '../utils/portfolioLogic';
+import type { PagePath } from '../utils/routerLogic';
 
 interface HeroSectionProps {
   onCopyEmail: () => void;
+  onNavigate: (path: PagePath) => void;
+  onOpenPillarWork: (pillar: PillarKey) => void;
 }
 
-export function HeroSection({ onCopyEmail }: HeroSectionProps) {
+export function HeroSection({
+  onCopyEmail,
+  onNavigate,
+  onOpenPillarWork,
+}: HeroSectionProps) {
+  const handleRouteClick = (e: React.MouseEvent<HTMLAnchorElement>, path: PagePath) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
+      return;
+    }
+    e.preventDefault();
+    onNavigate(path);
+  };
+
   return (
     <section id="top" className="mx-auto max-w-[1160px] px-5 pt-10 pb-12 sm:px-6 lg:pt-14 lg:pb-14">
       <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
@@ -28,14 +44,16 @@ export function HeroSection({ onCopyEmail }: HeroSectionProps) {
 
             <div className="mt-7 flex flex-wrap items-center gap-4">
               <a
-                href="#work"
+                href="/work"
+                onClick={(e) => handleRouteClick(e, '/work')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#c9f36a] px-6 py-3 text-sm font-bold text-[#0b1010] transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9f36a]"
               >
                 Explore selected work
                 <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
-                href="#collaborate"
+                href="/collaborate"
+                onClick={(e) => handleRouteClick(e, '/collaborate')}
                 className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] bg-[#111a19] px-5 py-3 text-sm font-semibold text-[#f3f5ef] transition-colors duration-150 hover:border-[#c9f36a] hover:text-[#c9f36a] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9f36a]"
               >
                 Start a conversation
@@ -74,7 +92,13 @@ export function HeroSection({ onCopyEmail }: HeroSectionProps) {
         >
           <div className="flex items-center justify-between text-xs font-mono text-[#9fb0a7]">
             <span>{PROFILE.handle}</span>
-            <span>B.Sc. CS, UNN</span>
+            <button
+              type="button"
+              onClick={() => onNavigate('/about')}
+              className="font-semibold text-[#c9f36a] hover:underline underline-offset-4 cursor-pointer"
+            >
+              B.Sc. CS, UNN →
+            </button>
           </div>
 
           <div className="my-5 flex items-center justify-center rounded-xl border border-[rgba(225,242,230,0.1)] bg-[#0b1010] p-5">
@@ -177,7 +201,7 @@ export function HeroSection({ onCopyEmail }: HeroSectionProps) {
         </aside>
       </div>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[rgba(225,242,230,0.13)] pt-6 md:grid-cols-3">
+      <div className="mt-10 grid grid-cols-1 gap-4 border-t border-[rgba(225,242,230,0.13)] pt-6 md:grid-cols-3">
         {HERO_PILLARS.map((item) => {
           const accentClass =
             item.pillar === 'build'
@@ -186,10 +210,21 @@ export function HeroSection({ onCopyEmail }: HeroSectionProps) {
                 ? 'text-[#8ee0c1]'
                 : 'text-[#ff9b70]';
           return (
-            <div key={item.pillar}>
-              <h2 className={`font-sans text-sm font-bold ${accentClass}`}>{item.title}</h2>
+            <button
+              key={item.pillar}
+              type="button"
+              onClick={() => onOpenPillarWork(item.pillar)}
+              className="group rounded-xl border border-transparent p-3 -m-3 text-left transition-colors duration-150 hover:border-[rgba(225,242,230,0.14)] hover:bg-[#111a19] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#c9f36a]"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h2 className={`font-sans text-sm font-bold ${accentClass}`}>{item.title}</h2>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 text-[#9fb0a7] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#c9f36a]"
+                  aria-hidden="true"
+                />
+              </div>
               <p className="mt-1 text-sm text-[#a7b4ad]">{item.description}</p>
-            </div>
+            </button>
           );
         })}
       </div>

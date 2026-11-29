@@ -1,8 +1,11 @@
 import { getLensSummary, type LensMode } from '../utils/portfolioLogic';
+import type { PagePath } from '../utils/routerLogic';
 
 interface HybridLensBarProps {
   activeLens: LensMode;
   onChangeLens: (lens: LensMode) => void;
+  currentPath: PagePath;
+  onNavigate: (path: PagePath) => void;
 }
 
 const LENS_OPTIONS: { id: LensMode; label: string }[] = [
@@ -12,8 +15,14 @@ const LENS_OPTIONS: { id: LensMode; label: string }[] = [
   { id: 'web3', label: 'Narrate · Web3 & Copy' },
 ];
 
-export function HybridLensBar({ activeLens, onChangeLens }: HybridLensBarProps) {
+export function HybridLensBar({
+  activeLens,
+  onChangeLens,
+  currentPath,
+  onNavigate,
+}: HybridLensBarProps) {
   const summary = getLensSummary(activeLens);
+  const isWorkPage = currentPath === '/work';
 
   return (
     <section
@@ -65,12 +74,22 @@ export function HybridLensBar({ activeLens, onChangeLens }: HybridLensBarProps) 
             </span>
             <span>{summary.text}</span>
           </div>
-          <a
-            href="#work"
-            className="text-xs font-bold text-[#f3f5ef] hover:text-[#c9f36a] whitespace-nowrap shrink-0"
-          >
-            Jump to filtered projects ↓
-          </a>
+          {isWorkPage ? (
+            <a
+              href="#work"
+              className="text-xs font-bold text-[#f3f5ef] hover:text-[#c9f36a] whitespace-nowrap shrink-0"
+            >
+              Jump to filtered projects ↓
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate('/work')}
+              className="text-left text-xs font-bold text-[#c9f36a] hover:underline underline-offset-4 cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Open filtered projects →
+            </button>
+          )}
         </div>
       </div>
     </section>

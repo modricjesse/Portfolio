@@ -8,11 +8,13 @@ import {
   type ProjectSourceFilter,
   type SortOrder,
 } from '../utils/portfolioLogic';
+import type { PagePath } from '../utils/routerLogic';
 
 interface SelectedWorkSectionProps {
   projects: PortfolioProject[];
   activeLens: LensMode;
   onResetLens: () => void;
+  onNavigate: (path: PagePath) => void;
   githubLoading?: boolean;
   githubError?: string | null;
   githubCount?: number;
@@ -23,6 +25,7 @@ export function SelectedWorkSection({
   projects,
   activeLens,
   onResetLens,
+  onNavigate,
   githubLoading = false,
   githubError = null,
   githubCount = 0,
@@ -65,11 +68,11 @@ export function SelectedWorkSection({
             <p className="text-xs font-bold tracking-wide text-[#c9f36a]">
               03. Selected projects
             </p>
-            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-[#f3f5ef] sm:text-5xl text-balance">
+            <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#f3f5ef] sm:text-5xl text-balance">
               Real work.
               <br />
               Practical outcomes.
-            </h2>
+            </h1>
           </div>
           <div className="flex flex-col items-start gap-3 md:items-end">
             <p className="max-w-md text-sm leading-relaxed text-[#a7b4ad] md:text-right">
@@ -302,6 +305,15 @@ export function SelectedWorkSection({
                             {project.linkLabel}
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </a>
+                        ) : project.linkHref === '#collaborate' ? (
+                          <button
+                            type="button"
+                            onClick={() => onNavigate('/collaborate')}
+                            className="inline-flex min-h-[40px] items-center gap-1 font-bold text-[#f3f5ef] hover:text-[#c9f36a] cursor-pointer"
+                          >
+                            {project.linkLabel}
+                            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                          </button>
                         ) : (
                           <a
                             href={project.linkHref}
@@ -407,6 +419,18 @@ export function SelectedWorkSection({
                   {selectedProject.linkLabel}
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
+              ) : selectedProject.linkHref === '#collaborate' ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedProject(null);
+                    onNavigate('/collaborate');
+                  }}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#c9f36a] px-4 py-2 text-xs font-bold text-[#0b1010] cursor-pointer"
+                >
+                  {selectedProject.linkLabel}
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
               ) : (
                 <a
                   href={selectedProject.linkHref}

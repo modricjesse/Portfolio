@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -313,6 +314,7 @@ export default function App() {
   return (
     <AuthProvider>
       <PortfolioShell />
+      <SpeedInsights />
     </AuthProvider>
   );
 }

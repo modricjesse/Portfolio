@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { AuthProvider } from './contexts/AuthContext';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
@@ -305,6 +306,7 @@ function PortfolioShell() {
           {toastMessage}
         </div>
       )}
+      <Analytics />
     </div>
   );
 }

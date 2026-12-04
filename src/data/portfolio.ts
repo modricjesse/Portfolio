@@ -1,25 +1,25 @@
 import type { PillarKey, PortfolioProject } from '../utils/portfolioLogic';
 
 export const PROFILE = {
-  fullName: 'Muodili Sopuluchukwu Jesse',
-  shortName: 'Jesse Modric',
+  fullName: 'Modric Jesse',
+  shortName: 'Modric Jesse',
   handle: '@modricjesse',
   email: 'modricjesse@gmail.com',
-  locationLine: 'Enugu → Lagos (Dec 2026)',
-  eyebrow: 'Builder · AI Educator · Web3 Strategist',
-  headlineTop: 'Building what’s next.',
-  headlineAccent: 'Making it make sense.',
-  lead: 'I’m Muodili Sopuluchukwu Jesse (Jesse Modric) — a Computer Science graduate, NVIDIA DLI Certified Instructor, and Busha Web3 Educator. I ship clean web products, run applied AI workshops, and turn complex DeFi & blockchain systems into clear, human narratives.',
+  portraitUrl: '/assets/aistudio/IMG_7436_d5029694.jpg',
+  portraitAlt: 'Modric Jesse speaking in front of a Decentralized AI Operating System backdrop',
+  eyebrow: 'Software Engineer · NVIDIA DLI Instructor · Busha Web3 Educator',
+  headlineTop: 'Software built to ship.',
+  headlineAccent: 'Complex systems made clear.',
+  lead: 'I’m Modric Jesse — a full-stack software engineer, NVIDIA DLI Certified Instructor, and Busha Web3 Educator. I architect TypeScript, React, Rust, and Python applications, lead applied AI workshops, and translate blockchain protocols into clear human narratives.',
   socials: [
     { label: 'GitHub', href: 'https://github.com/Modricjesse' },
     { label: 'X (@Modricjesse)', href: 'https://x.com/Modricjesse' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/modricjesse/' },
     { label: 'Instagram', href: 'https://www.instagram.com/modricjesse/' },
-    { label: 'Rudani App', href: 'https://rudani.vercel.app' },
   ],
   certifications: [
-    'NVIDIA DLI Instructor',
-    'AWS AI & ML',
+    'NVIDIA DLI Certified Instructor',
+    'AWS AI & ML Foundations',
     'Cybersecurity',
     'Python Programming',
     'Digital Marketing',
@@ -27,431 +27,391 @@ export const PROFILE = {
   ],
 };
 
-export interface HeroPillar {
-  pillar: PillarKey;
-  title: string;
-  description: string;
-}
-
-export const HERO_PILLARS: HeroPillar[] = [
-  {
-    pillar: 'build',
-    title: 'Software & Frontend',
-    description: 'React, TypeScript, Python, SQL — shipped via Antigravity IDE & Vercel',
-  },
-  {
-    pillar: 'ai',
-    title: 'AI & Deep Learning',
-    description: 'NVIDIA DLI Certified Instructor · RAG, multimodal agents & workshops',
-  },
-  {
-    pillar: 'web3',
-    title: 'Web3 & Strategy',
-    description: 'Busha educator · BTC, ETH, SOL, CoW DAO, 0G Labs, Pharos & copywriting',
-  },
-];
-
-export interface ExpertiseItem {
+export interface CapabilityTrack {
+  id: string;
   number: string;
   pillar: PillarKey;
   label: string;
   title: string;
   description: string;
+  highlights: string[];
+  routePath: '/work' | '/ai-lab' | '/web3' | '/experience';
+  ctaLabel: string;
 }
 
-export const EXPERTISE_ITEMS: ExpertiseItem[] = [
+export const CAPABILITY_TRACKS: CapabilityTrack[] = [
   {
+    id: 'software',
     number: '01',
     pillar: 'build',
-    label: 'Build · Software & Frontend',
-    title: 'Web apps & rapid prototypes',
+    label: 'Full-Stack Engineering',
+    title: 'Production web apps, APIs & systems',
     description:
-      'Responsive, mobile-first applications built with HTML, CSS, JavaScript, React, TypeScript, Python, and SQL — shipped cleanly from Antigravity IDE and GitHub to Vercel.',
+      'End-to-end applications built with TypeScript, React, Node.js, Python, Kotlin, and PostgreSQL — shipped cleanly with tested state models and Vercel edge deployments.',
+    highlights: [
+      'TypeScript, React, Next.js & responsive interface architecture',
+      'Node.js, Python & PostgreSQL backend APIs with strict validation',
+      'Authentication, audit logging, and compliance-ready data models',
+    ],
+    routePath: '/work',
+    ctaLabel: 'Inspect live builds',
   },
   {
+    id: 'ai',
     number: '02',
     pillar: 'ai',
-    label: 'Teach · AI & Computing',
-    title: 'NVIDIA DLI & technical workshops',
+    label: 'NVIDIA DLI Certified Instructor',
+    title: 'Applied AI, RAG & deep learning workshops',
     description:
-      'Hands-on instruction across Python, deep learning, Retrieval-Augmented Generation (RAG), multimodal AI agents, and accelerated data science with RunTechSpace and university cohorts.',
+      'Hands-on technical instruction across Python, deep learning, Retrieval-Augmented Generation (RAG), multimodal agents, and accelerated data science with RunTechSpace and developer cohorts.',
+    highlights: [
+      'NVIDIA Deep Learning Institute certified lab facilitation',
+      'Practical RAG architecture, embeddings & grounded evaluation',
+      'Multimodal agent workflows, tool-calling guards & Gemini APIs',
+    ],
+    routePath: '/ai-lab',
+    ctaLabel: 'Open AI Lab',
   },
   {
+    id: 'web3',
     number: '03',
     pillar: 'web3',
-    label: 'Connect · Web3 Strategy',
-    title: 'Ecosystem education & market intel',
+    label: 'Busha Web3 Educator',
+    title: 'Protocol engineering & Web3 ecosystem strategy',
     description:
-      'Educational X threads, market recaps, crypto-security awareness, and onboarding campaigns for Busha — tracking BTC, ETH, SOL, XLM, CoW DAO, 0G Labs, SoSoValue, and Pharos.',
+      'Soroban/Stellar and Solana development paired with educational campaigns for Busha covering self-custody, crypto-security hygiene, CoW DAO, 0G Labs, SoSoValue, and Pharos.',
+    highlights: [
+      'Stellar/Soroban & Rust smart-contract exploration and tooling',
+      'Busha educational threads on self-custody and secure asset rails',
+      'Clear protocol explainers for DeFi, RWA tokenization & modular AI',
+    ],
+    routePath: '/web3',
+    ctaLabel: 'Explore Web3 Hub',
   },
   {
+    id: 'writing',
     number: '04',
     pillar: 'web3',
-    label: 'Narrate · Copy & Content',
-    title: 'Technical writing & ghostwriting',
+    label: 'Technical Writing & Mentorship',
+    title: 'Conversion copy, docs & developer mentorship',
     description:
-      'Sharp hooks, conversion copywriting, product explainers, and beginner mentorship in no-code and creative tech — turning dense specs into stories that convert.',
+      'Product positioning, founder ghostwriting, technical documentation, and practical mentorship guiding emerging developers from fundamentals into shipped software.',
+    highlights: [
+      'High-clarity technical briefs, READMEs, and product messaging',
+      'Developer onboarding & beginner-to-builder Python mentoring',
+      'Actionable security checklists and user-facing UX copy',
+    ],
+    routePath: '/experience',
+    ctaLabel: 'View experience',
   },
 ];
 
-export const SELECTED_PROJECTS: PortfolioProject[] = [
+export const CURATED_LIVE_PROJECTS: PortfolioProject[] = [
   {
-    id: 'rudani',
+    id: 'hospital',
+    slug: 'hospital',
+    repoName: 'Hospital',
     numberLabel: '01',
-    category: 'Frontend & Web Application',
-    title: 'Rudani — Deployed web prototype',
+    category: 'Blockchain · Full-Stack Web App',
+    title: 'HospiChain',
+    tagline: 'Tamper-evident healthcare records & clinical workflow web app',
     summary:
-      'A custom web application built around mobile-first layouts, clean user flows, and interactive frontend state. Developed end-to-end in Antigravity IDE with GitHub version control and deployed live on Vercel.',
+      'A live deployed TypeScript web application applying cryptographic verification and structured access workflows to clinical records management.',
     details:
-      'Designed and engineered from scratch to validate responsive interaction patterns, modular React/TypeScript UI state, and fast Vercel edge delivery.',
-    deliverables: [
-      'Mobile-first component system with TypeScript state management',
-      'End-to-end build pipeline in Antigravity IDE and GitHub',
-      'Production deployment and continuous preview workflow on Vercel',
-    ],
-    pillars: ['build'],
-    tags: ['HTML5', 'CSS3', 'JavaScript', 'React', 'TypeScript', 'Vercel'],
-    date: '2026-09-15',
-    yearLabel: 'Sep 2026',
-    statusLabel: 'Live deployment',
-    linkLabel: 'Open Rudani.vercel.app',
-    linkHref: 'https://rudani.vercel.app',
-    isExternal: true,
-  },
-  {
-    id: 'hybrid-hub',
-    numberLabel: '02',
-    category: 'Hybrid Identity & Web Hub',
-    title: 'Custom portfolio replacing Linktree',
-    summary:
-      'A bespoke, single-destination personal platform uniting software prototypes, AI workshop credentials, Busha threads, and social profiles — giving recruiters and founders instant signal without third-party link-in-bio clutter.',
-    details:
-      'Now upgraded into a full-stack hybrid portfolio backed by PostgreSQL and Google Sign-In so visitors can filter by discipline, endorse collaborations, and submit tracked inquiries.',
-    deliverables: [
-      'Interactive Hybrid Lens Switcher across Dev, AI, and Web3 tracks',
-      'Cloud SQL PostgreSQL persistence for inquiries and endorsements',
-      'Google Sign-In authentication via Firebase Auth and Admin verification',
+      'Built and deployed live on Vercel to demonstrate verifiable medical record integrity, clean clinical dashboards, and role-aware data access flows backed by TypeScript and blockchain principles.',
+    highlights: [
+      'Live production deployment accessible immediately on Vercel',
+      'TypeScript & responsive frontend built for clinical record workflows',
+      'Cryptographic integrity model pairing structured data with verifiable audit trails',
+      'Public source code maintained at github.com/modricjesse/Hospital',
     ],
     pillars: ['build', 'web3'],
-    tags: ['Hybrid UX', 'React', 'Cloud SQL', 'Firebase Auth', 'Vercel'],
+    tags: ['TypeScript', 'React', 'Blockchain', 'Vercel'],
+    date: '2026-12-04',
+    yearLabel: 'Dec 2026',
+    statusLabel: 'Live App',
+    liveUrl: 'https://hospi-chain-eight.vercel.app',
+    repoUrl: 'https://github.com/modricjesse/Hospital',
+    isLiveDeployed: true,
+    primaryLanguage: 'TypeScript',
+    source: 'curated',
+  },
+  {
+    id: 'prism',
+    slug: 'prism',
+    repoName: 'prism',
+    numberLabel: '02',
+    category: 'Stellar / Soroban · Block Explorer',
+    title: 'Prism',
+    tagline: 'Soroban-native block explorer for the Stellar network',
+    summary:
+      'A live deployed block explorer engineered specifically for Soroban smart-contract storage, invocation history, and emitted on-chain events on Stellar.',
+    details:
+      'Traditional Stellar explorers focus on classic operations and leave Soroban smart-contract state opaque. Prism exposes contract storage entries, invocation traces, and emitted events in a fast, developer-ready interface.',
+    highlights: [
+      'Live deployed web explorer running at prism-gules.vercel.app',
+      'Built with TypeScript, Rust, and containerized indexing tooling',
+      'Inspects Soroban contract storage, invocation history, and emitted events',
+      'Full source code available at github.com/modricjesse/prism',
+    ],
+    pillars: ['build', 'web3'],
+    tags: ['TypeScript', 'Rust', 'Stellar', 'Soroban', 'Vercel'],
+    date: '2026-11-22',
+    yearLabel: 'Nov 2026',
+    statusLabel: 'Live App',
+    liveUrl: 'https://prism-gules.vercel.app',
+    repoUrl: 'https://github.com/modricjesse/prism',
+    isLiveDeployed: true,
+    primaryLanguage: 'TypeScript',
+    source: 'curated',
+  },
+  {
+    id: 'stellarforge',
+    slug: 'stellarforge',
+    repoName: 'stellarforge',
+    numberLabel: '03',
+    category: 'Web3 Protocol · RWA Tokenization',
+    title: 'StellarForge',
+    tagline: 'Compliance-aware Real World Asset (RWA) protocol on Stellar/Soroban',
+    summary:
+      'Institutional-grade Real World Asset tokenization protocol on Stellar/Soroban featuring compliance-aware asset contracts, an on-chain registry, governance controls, and a TypeScript SDK.',
+    details:
+      'Combines Rust/Soroban smart contracts with a developer-ergonomic TypeScript SDK and Python/shell automation to model compliant issuance, allowlist controls, and transparent on-chain registry governance.',
+    highlights: [
+      'Soroban smart contracts written in Rust with compliance-aware transfer rules',
+      'On-chain asset registry and modular governance architecture',
+      'Companion TypeScript SDK for clean application integration',
+      'Public repository inspectable at github.com/modricjesse/stellarforge',
+    ],
+    pillars: ['build', 'web3'],
+    tags: ['Rust', 'TypeScript', 'Soroban', 'RWA', 'Python'],
+    date: '2026-11-24',
+    yearLabel: 'Nov 2026',
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/modricjesse/stellarforge',
+    isLiveDeployed: false,
+    primaryLanguage: 'Rust',
+    source: 'curated',
+  },
+  {
+    id: 'verixa',
+    slug: 'verixa',
+    repoName: 'verixa',
+    numberLabel: '04',
+    category: 'Security & Identity Infrastructure',
+    title: 'Verixa',
+    tagline: 'Open-source authentication, authorization, verification & audit logging',
+    summary:
+      'Production-focused open-source infrastructure covering authentication, fine-grained authorization, identity verification, tamper-evident audit logging, and security governance.',
+    details:
+      'Architected in TypeScript with Dockerized deployment pipelines to give engineering teams composable identity primitives, role enforcement, and observable audit logs out of the box.',
+    highlights: [
+      'Modular authentication, identity verification, and authorization guards',
+      'Structured audit logging built for security reviews and governance',
+      'TypeScript & Docker architecture ready for self-hosted deployments',
+      'Public repository inspectable at github.com/modricjesse/verixa',
+    ],
+    pillars: ['build'],
+    tags: ['TypeScript', 'Auth', 'Audit Logging', 'Security', 'Docker'],
     date: '2026-11-20',
     yearLabel: 'Nov 2026',
-    statusLabel: 'Interactive full-stack hub',
-    linkLabel: 'Explore Expertise',
-    linkHref: '/expertise',
-    isExternal: false,
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/modricjesse/verixa',
+    isLiveDeployed: false,
+    primaryLanguage: 'TypeScript',
+    source: 'curated',
   },
   {
-    id: 'unn-thesis',
-    numberLabel: '03',
-    category: 'HealthTech & Blockchain Thesis',
-    title: 'Blockchain-integrated online hospital',
-    summary:
-      'B.Sc. Computer Science thesis at UNN: “Design and Integration of Blockchain into an Online Hospital for Communicable Diseases.” Architected around tamper-evident medical records, permissioned access, and digital case-reporting workflows.',
-    details:
-      'Investigated how cryptographic audit trails and role-scoped clinical permissions improve data integrity and rapid epidemiological reporting in communicable-disease care.',
-    deliverables: [
-      'Tamper-evident patient record architecture with permissioned SQL + ledger flow',
-      'Role-scoped clinical access design for doctors, labs, and public health officers',
-      'Full B.Sc. Computer Science defense at University of Nigeria, Nsukka',
-    ],
-    pillars: ['build'],
-    tags: ['Blockchain', 'SQL', 'Access Control', 'HealthTech', 'UNN Thesis'],
-    date: '2024-07-10',
-    yearLabel: 'Jul 2024',
-    statusLabel: 'Academic research',
-    linkLabel: 'Request thesis brief',
-    linkHref: '/collaborate?topic=build',
-    isExternal: false,
-  },
-  {
-    id: 'busha-web3',
-    numberLabel: '04',
-    category: 'Web3 Strategy & Education',
-    title: 'Busha & ecosystem campaigns',
-    summary:
-      'High-retention X threads, crypto-security awareness campaigns, market summaries, and onboarding copy covering self-custody, Naira on/off-ramping, DEX aggregation, and decentralized AI infrastructure across Busha, CoW DAO, 0G Labs, SoSoValue, and Pharos.',
-    details:
-      'Bridging the gap between complex protocol mechanics and everyday African crypto users through clear visual breakdowns, security hygiene guides, and actionable market recaps.',
-    deliverables: [
-      'Self-custody & Naira on/off-ramping educational series for Busha',
-      'Protocol deep-dives covering CoW DAO, 0G Labs, SoSoValue, and Pharos',
-      'Crypto-security awareness campaigns and product onboarding copy',
-    ],
-    pillars: ['web3'],
-    tags: ['Busha', 'BTC · ETH · SOL · XLM', 'CoW DAO', '0G Labs', 'SoSoValue', 'Pharos'],
-    date: '2026-10-01',
-    yearLabel: 'Oct 2026',
-    statusLabel: 'Threads & strategy',
-    linkLabel: 'Read on X',
-    linkHref: 'https://x.com/Modricjesse',
-    isExternal: true,
-  },
-  {
-    id: 'nvidia-dli',
+    id: 'xelma-backend',
+    slug: 'xelma-backend',
+    repoName: 'Xelma-Backend',
     numberLabel: '05',
-    category: 'AI Instruction & Advocacy',
-    title: 'NVIDIA DLI & RunTechSpace workshops',
+    category: 'DeFi Backend · Prediction Market',
+    title: 'Xelma Backend',
+    tagline: 'TypeScript/Node.js backend for the Xelma decentralized XLM prediction market',
     summary:
-      'University deep-learning workshops, lab walkthroughs, and curriculum delivery alongside fellow NVIDIA DLI instructors and RunTechSpace — covering Retrieval-Augmented Generation (RAG), multimodal AI agents, and GPU-accelerated data science.',
+      'Backend service architecture powering the Xelma decentralized XLM price prediction market on the Stellar/Soroban blockchain.',
     details:
-      'Facilitating practical technical sessions that help students and developers move from theoretical ML concepts to working RAG pipelines and multimodal applications.',
-    deliverables: [
-      'NVIDIA DLI certified deep-learning lab facilitation and Q&A mentoring',
-      'Applied RAG & multimodal agent architecture walkthroughs with RunTechSpace',
-      'Beginner-friendly Python and GPU-accelerated data science onboarding',
+      'Handles market indexing, settlement coordination, API endpoints, and Dockerized server execution in TypeScript/Node.js for real-time Stellar prediction markets.',
+    highlights: [
+      'TypeScript & Node.js API layer integrated with Stellar/Soroban contracts',
+      'Designed for decentralized XLM price prediction market lifecycles',
+      'Containerized workflow with Dockerfile and shell automation',
+      'Full source code hosted at github.com/modricjesse/Xelma-Backend',
     ],
-    pillars: ['ai'],
-    tags: ['NVIDIA DLI', 'RunTechSpace', 'RAG', 'Multimodal Agents', 'Python'],
-    date: '2025-11-12',
-    yearLabel: 'Nov 2025',
-    statusLabel: 'Workshops & labs',
-    linkLabel: 'LinkedIn updates',
-    linkHref: 'https://www.linkedin.com/in/modricjesse/',
-    isExternal: true,
+    pillars: ['build', 'web3'],
+    tags: ['TypeScript', 'Node.js', 'Stellar', 'DeFi', 'Docker'],
+    date: '2026-11-24',
+    yearLabel: 'Nov 2026',
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/modricjesse/Xelma-Backend',
+    isLiveDeployed: false,
+    primaryLanguage: 'TypeScript',
+    source: 'curated',
   },
   {
-    id: 'copy-mentorship',
+    id: 'ss-frontend',
+    slug: 'ss-frontend',
+    repoName: 'SS-frontend',
     numberLabel: '06',
-    category: 'Writing & Talent Mentorship',
-    title: 'Conversion copy & no-code mentoring',
+    category: 'Frontend Engineering',
+    title: 'SS Frontend',
+    tagline: 'Modular TypeScript and CSS frontend application interface',
     summary:
-      'Ghostwriting, product positioning, and technical documentation paired with hands-on mentorship helping beginners break into creative tech, no-code workflows, and digital storytelling.',
+      'Responsive frontend codebase structured around clean TypeScript components, modern CSS layout systems, and maintainable client-side state.',
     details:
-      'Partnering with founders and emerging talent to sharpen product messaging, structure clear documentation, and build practical career momentum in tech.',
-    deliverables: [
-      'Founder ghostwriting and conversion-focused landing page positioning',
-      'Technical explainers that translate engineering specs for non-technical buyers',
-      '1-on-1 no-code and creative tech onboarding for early-stage learners',
-    ],
-    pillars: ['web3', 'ai'],
-    tags: ['Copywriting', 'Ghostwriting', 'Technical Writing', 'Mentorship'],
-    date: '2025-05-18',
-    yearLabel: 'May 2025',
-    statusLabel: 'Available for collabs',
-    linkLabel: 'Book a project',
-    linkHref: '/collaborate',
-    isExternal: false,
-  },
-  {
-    id: 'runtechspace-rag',
-    numberLabel: '07',
-    category: 'Applied AI & Curriculum',
-    title: 'RunTechSpace RAG & Agent Playbook',
-    summary:
-      'Hands-on Retrieval-Augmented Generation curriculum, vector indexing walkthroughs, and multimodal agent lab exercises built for Nigerian university AI cohorts.',
-    details:
-      'Structured progressive labs covering document chunking, embedding trade-offs, grounded citation prompts, and latency-aware LLM orchestration.',
-    deliverables: [
-      'Step-by-step RAG evaluation checklist for student developer teams',
-      'Multimodal agent tool-calling lab demos with Python',
-      'Cohort facilitation templates co-delivered with RunTechSpace',
-    ],
-    pillars: ['ai', 'build'],
-    tags: ['RAG', 'Python', 'Vector Search', 'RunTechSpace', 'NVIDIA DLI'],
-    date: '2026-08-22',
-    yearLabel: 'Aug 2026',
-    statusLabel: 'Workshop curriculum',
-    linkLabel: 'Explore AI Lab',
-    linkHref: '/ai-lab',
-    isExternal: false,
-  },
-  {
-    id: 'cow-dao-explainer',
-    numberLabel: '08',
-    category: 'DeFi & Protocol Education',
-    title: 'CoW DAO Batch Auctions & MEV Guide',
-    summary:
-      'Accessible visual thread series and technical breakdown demystifying intent-based trading, solver competition, and MEV protection for everyday DeFi participants.',
-    details:
-      'Translated complex CoW Protocol solver mechanics and coincidence-of-wants order matching into concise diagrams and actionable safety takeaways.',
-    deliverables: [
-      'High-retention educational X thread breakdown on MEV protection',
-      'Visual comparison of traditional AMMs vs intent-based batch auctions',
-      'Plain-English onboarding glossary for new DeFi users',
-    ],
-    pillars: ['web3'],
-    tags: ['CoW DAO', 'DeFi', 'MEV', 'Web3 Copywriting'],
-    date: '2026-07-14',
-    yearLabel: 'Jul 2026',
-    statusLabel: 'Ecosystem education',
-    linkLabel: 'Open Web3 Hub',
-    linkHref: '/web3-hub',
-    isExternal: false,
-  },
-  {
-    id: 'zero-g-pharos-briefs',
-    numberLabel: '09',
-    category: 'Decentralized AI & L1 Strategy',
-    title: '0G Labs & Pharos L1 Deep-Dives',
-    summary:
-      'Research briefs and community-ready explainers covering modular AI data availability on 0G Labs, SoSoValue market intelligence, and Pharos high-throughput L1 primitives.',
-    details:
-      'Synthesized whitepapers, testnet milestones, and developer tooling updates into clear narratives for builders and analysts tracking modular Web3 × AI.',
-    deliverables: [
-      'Modular DA and decentralized AI storage overview for 0G Labs',
-      'Market metrics synthesis inspired by SoSoValue research flows',
-      'Developer-facing narrative positioning for Pharos ecosystem updates',
-    ],
-    pillars: ['web3', 'ai'],
-    tags: ['0G Labs', 'Pharos', 'SoSoValue', 'Modular AI', 'Research'],
-    date: '2026-06-05',
-    yearLabel: 'Jun 2026',
-    statusLabel: 'Research & threads',
-    linkLabel: 'Open Web3 Hub',
-    linkHref: '/web3-hub',
-    isExternal: false,
-  },
-  {
-    id: 'busha-security-playbook',
-    numberLabel: '10',
-    category: 'Crypto Security & Onboarding',
-    title: 'Self-Custody & Naira Rails Playbook',
-    summary:
-      'Practical crypto-security awareness series and onboarding flows produced for Busha — helping users avoid wallet drainer scams, verify addresses, and off-ramp safely.',
-    details:
-      'Built straightforward, panic-free educational checklists covering hardware/software wallet hygiene, phishing detection, and BTC/ETH/SOL/XLM transfers.',
-    deliverables: [
-      'Anti-phishing and approval-revocation quick-reference guide',
-      'Clear Naira on/off-ramp UX copy reducing first-time transfer anxiety',
-      'Multi-chain safety comparison across BTC, ETH, SOL, and XLM',
-    ],
-    pillars: ['web3'],
-    tags: ['Busha', 'Cybersecurity', 'Self-Custody', 'Onboarding'],
-    date: '2026-04-19',
-    yearLabel: 'Apr 2026',
-    statusLabel: 'Security series',
-    linkLabel: 'Test security check',
-    linkHref: '/web3-hub',
-    isExternal: false,
-  },
-  {
-    id: 'digital-dreams-python',
-    numberLabel: '11',
-    category: 'Computing & Python Track',
-    title: 'Digital Dreams Python Foundations',
-    summary:
-      'Beginner-to-builder Python and computing curriculum taught at Digital Dreams Academy — taking first-time coders from control flow and data structures to small CLI tools.',
-    details:
-      'Designed project-first weekly assignments, live debugging walkthroughs, and foundational SQL exercises so students gain confidence writing real code early.',
-    deliverables: [
-      '8-week practical Python syllabus with weekly mini-projects',
-      'Debugging checklists and foundational algorithmic problem sets',
-      'One-on-one code reviews preparing students for technical tracks',
-    ],
-    pillars: ['ai', 'build'],
-    tags: ['Python', 'Teaching', 'Algorithms', 'Digital Dreams'],
-    date: '2025-02-11',
-    yearLabel: 'Feb 2025',
-    statusLabel: 'Academy curriculum',
-    linkLabel: 'Book workshop',
-    linkHref: '/collaborate',
-    isExternal: false,
-  },
-  {
-    id: 'school-compliance-ops',
-    numberLabel: '12',
-    category: 'Operations & Data Systems',
-    title: 'Institutional Compliance & Audit Flow',
-    summary:
-      'Structured operational workflow and relational audit schema built to streamline institutional compliance checklists, record accuracy, and reporting cycles.',
-    details:
-      'Applied SQL normalization and clear process standards from compliance management to turn manual paper logs into trackable, verifiable audit trails.',
-    deliverables: [
-      'Normalized PostgreSQL / SQL schema for compliance audit checkpoints',
-      'Role-based verification rules minimizing manual reporting errors',
-      'Executive summary templates for fast monthly compliance sign-off',
+      'Built for snappy user interactions, clear visual hierarchy, and straightforward integration with backend REST services.',
+    highlights: [
+      'Clean TypeScript & CSS component architecture',
+      'Responsive desktop and mobile layout engineering',
+      'Public source repository hosted at github.com/modricjesse/SS-frontend',
     ],
     pillars: ['build'],
-    tags: ['SQL', 'PostgreSQL', 'Operations', 'Compliance'],
-    date: '2025-09-08',
-    yearLabel: 'Sep 2025',
-    statusLabel: 'Operations system',
-    linkLabel: 'Estimate a system',
-    linkHref: '/playground',
-    isExternal: false,
+    tags: ['TypeScript', 'CSS', 'JavaScript', 'Frontend'],
+    date: '2026-11-22',
+    yearLabel: 'Nov 2026',
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/modricjesse/SS-frontend',
+    isLiveDeployed: false,
+    primaryLanguage: 'TypeScript',
+    source: 'curated',
+  },
+  {
+    id: 'solana-rust-bootcamp-en',
+    slug: 'solana-rust-bootcamp-en',
+    repoName: 'Solana-Rust-Bootcamp-EN-',
+    numberLabel: '07',
+    category: 'Blockchain Engineering · Rust',
+    title: 'Solana Rust Engineering Lab',
+    tagline: 'Hands-on Rust and Solana on-chain program development workspace',
+    summary:
+      'Systems-level Rust and Solana program exercises exploring accounts, PDA derivations, instruction validation, and deterministic on-chain execution.',
+    details:
+      'Focused on low-level Solana architecture in Rust, reinforcing secure account ownership checks, serialization, and testing discipline.',
+    highlights: [
+      'Written in Rust targeting the Solana runtime model',
+      'Covers account validation, PDAs, and secure instruction design',
+      'Inspectable directly at github.com/modricjesse/Solana-Rust-Bootcamp-EN-',
+    ],
+    pillars: ['build', 'web3'],
+    tags: ['Rust', 'Solana', 'Smart Contracts'],
+    date: '2026-11-02',
+    yearLabel: 'Nov 2026',
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/modricjesse/Solana-Rust-Bootcamp-EN-',
+    isLiveDeployed: false,
+    primaryLanguage: 'Rust',
+    source: 'curated',
+  },
+  {
+    id: 'sim-life',
+    slug: 'sim-life',
+    repoName: 'Sim-life',
+    numberLabel: '08',
+    category: 'Kotlin & Interactive Simulation',
+    title: 'Sim-life',
+    tagline: 'Kotlin and JavaScript simulation engine & interactive build',
+    summary:
+      'An original Kotlin and JavaScript simulation codebase built to model dynamic state progression and interactive decision loops.',
+    details:
+      'Showcases multi-language versatility across Kotlin and JavaScript with clean domain logic and modular event progression.',
+    highlights: [
+      'Original repository authored in Kotlin and JavaScript',
+      'Models stateful simulation loops and user-driven outcomes',
+      'Public source code hosted at github.com/modricjesse/Sim-life',
+    ],
+    pillars: ['build'],
+    tags: ['Kotlin', 'JavaScript', 'Simulation'],
+    date: '2026-10-18',
+    yearLabel: 'Oct 2026',
+    statusLabel: 'Open Source',
+    repoUrl: 'https://github.com/modricjesse/Sim-life',
+    isLiveDeployed: false,
+    primaryLanguage: 'Kotlin',
+    source: 'curated',
   },
 ];
 
-export interface ToolkitItem {
-  pillar: PillarKey;
+export interface SkillGroup {
   category: string;
-  tools: string;
+  items: string[];
+  description: string;
 }
 
-export const TOOLKIT_ITEMS: ToolkitItem[] = [
-  { pillar: 'build', category: 'Frontend', tools: 'HTML5 · CSS3 · JavaScript' },
-  { pillar: 'build', category: 'App Frameworks', tools: 'React · TypeScript' },
-  { pillar: 'build', category: 'Backend & Data', tools: 'Python · SQL · PostgreSQL' },
-  { pillar: 'build', category: 'Dev Workflow', tools: 'Antigravity IDE · GitHub · Vercel' },
-  { pillar: 'ai', category: 'AI & Deep Learning', tools: 'NVIDIA DLI · RAG · Multimodal Agents' },
-  { pillar: 'ai', category: 'Cloud & Security', tools: 'AWS AI/ML · Cybersecurity' },
-  { pillar: 'web3', category: 'Web3 Protocols', tools: 'Busha · CoW DAO · 0G Labs · Pharos' },
-  { pillar: 'web3', category: 'Narrative & Design', tools: 'Copywriting · Graphic Design · Marketing' },
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    category: 'Frontend & Interfaces',
+    items: ['TypeScript', 'React', 'HTML5', 'CSS3', 'Tailwind CSS', 'JavaScript'],
+    description: 'Accessible, responsive, high-contrast web applications built with clean state architecture.',
+  },
+  {
+    category: 'Backend, Data & Systems',
+    items: ['Node.js', 'Express', 'Python', 'Kotlin', 'SQL', 'PostgreSQL', 'Docker'],
+    description: 'Validated REST APIs, relational schemas, audit logging, and reliable server deployments.',
+  },
+  {
+    category: 'Applied AI & Instruction',
+    items: ['NVIDIA DLI', 'RAG Architectures', 'Multimodal Agents', 'Gemini API', 'AWS AI/ML'],
+    description: 'Hands-on technical facilitation, retrieval evaluation, and grounded AI product integration.',
+  },
+  {
+    category: 'Web3, Protocols & Security',
+    items: ['Rust', 'Stellar / Soroban', 'Solana', 'Busha Education', 'CoW DAO', 'Cybersecurity'],
+    description: 'Smart-contract ecosystems, block explorers, RWA tokenization tooling, and crypto-security education.',
+  },
 ];
 
-export interface JourneyItem {
+export interface ExperienceRole {
   period: string;
-  title: string;
+  role: string;
+  organization: string;
   summary: string;
+  impact: string[];
 }
 
-export const JOURNEY_ITEMS: JourneyItem[] = [
+export const EXPERIENCE_ROLES: ExperienceRole[] = [
   {
-    period: 'Dec 2026 — Next',
-    title: 'Relocating to Lagos · Two-Year Training & Study Program',
+    period: 'Current',
+    role: 'Web3 Educator & Content Contributor',
+    organization: 'Busha',
     summary:
-      'Transitioning from Enugu State (Nsukka / New GRA) to Lagos in December 2026 to begin an intensive two-year training and study program — expanding engineering, AI, and product work in Nigeria’s largest tech hub.',
+      'Producing high-retention educational threads, crypto-security awareness campaigns, market recaps, and user onboarding narratives across BTC, ETH, SOL, and XLM.',
+    impact: [
+      'Translates self-custody, network matching, and anti-phishing hygiene into plain-language guides',
+      'Covers DeFi and modular infrastructure including CoW DAO, 0G Labs, SoSoValue, and Pharos',
+    ],
   },
   {
-    period: 'Web3 · Current',
-    title: 'Content Contributor & Web3 Educator — Busha',
+    period: 'Current',
+    role: 'NVIDIA DLI Certified Instructor',
+    organization: 'NVIDIA Deep Learning Institute · RunTechSpace',
     summary:
-      'Producing educational X threads, market recaps, crypto-security awareness campaigns, and product onboarding narratives bridging everyday Nigerian users and global Web3 rails.',
+      'Facilitating hands-on technical workshops and developer labs covering accelerated Python data science, Retrieval-Augmented Generation (RAG), and multimodal AI agents.',
+    impact: [
+      'Guides builders from first principles to working grounded retrieval pipelines',
+      'Co-delivers live developer sessions alongside RunTechSpace technical teams',
+    ],
   },
   {
-    period: 'AI Instruction',
-    title: 'NVIDIA DLI Certified Instructor & RunTechSpace Collaborator',
+    period: 'Operations',
+    role: 'Compliance & Operations Officer',
+    organization: 'Institutional Operations',
     summary:
-      'Co-delivering university AI and deep-learning workshops covering accelerated data science, RAG architectures, and multimodal agents.',
+      'Managed structured operational compliance workflows, quality checklists, and audit-ready record standards.',
+    impact: [
+      'Replaced ad-hoc manual tracking with normalized checklists and clear reporting cycles',
+      'Enforced accuracy and verification standards across institutional processes',
+    ],
   },
   {
-    period: 'Operations · To Dec 2026',
-    title: 'School Compliance Officer',
+    period: 'Instruction',
+    role: 'Computer Instructor & Python Programmer',
+    organization: 'Digital Dreams Academy',
     summary:
-      'Managing institutional operations, process standards, and compliance workflows (concluding tenure in December 2026 ahead of the Lagos move).',
-  },
-  {
-    period: 'Teaching',
-    title: 'Computer Instructor & Python Programmer — Digital Dreams Academy',
-    summary:
-      'Taught foundational computing and Python programming, mentoring beginners into practical builders.',
-  },
-  {
-    period: 'Education',
-    title: 'B.Sc. Computer Science — University of Nigeria, Nsukka (UNN)',
-    summary:
-      'Core training in algorithms, databases, and systems; final-year thesis focused on blockchain integration into an online hospital for communicable diseases.',
-  },
-];
-
-export const BEYOND_ITEMS = [
-  {
-    label: 'Football & Combat Sport',
-    title: 'Football stats & combat sport',
-    description:
-      'Closely following European & international football (Yamal, Mbappé, Haaland, Messi, Ronaldo, Ballon d’Or & Premier League metrics), alongside badminton and UFC.',
-  },
-  {
-    label: 'Culinary Craft',
-    title: 'Hands-on kitchen lab',
-    description:
-      'Cooking from scratch, tweaking spices, and treating recipe experiments with the same curiosity I bring to debugging.',
-  },
-  {
-    label: 'Community & Outreach',
-    title: 'Uhere circles & outreach',
-    description:
-      'Grassroots community organizing in Uhere and monthly charity outreach to hospitals, unhoused individuals, and orphanages — plus eyeing World Youth Day Seoul 2027.',
+      'Taught practical Python programming, foundational computing, and debugging workflows to emerging developers.',
+    impact: [
+      'Designed project-first weekly Python labs and one-on-one code review sessions',
+      'Mentored beginners into confident builders shipping real web and CLI tools',
+    ],
   },
 ];

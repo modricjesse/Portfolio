@@ -38,12 +38,12 @@ export interface GithubStatsSummaryData {
 }
 
 const LANGUAGE_PALETTE = [
-  '#c9f36a',
-  '#8ee0c1',
-  '#ff9b70',
-  '#a5b4fc',
-  '#fcd34d',
-  '#9fb0a7',
+  '#f4f4f0',
+  '#93c5fd',
+  '#a1a1aa',
+  '#60a5fa',
+  '#d4d4d8',
+  '#71717a',
 ] as const;
 
 function toMonthKey(iso: string | undefined): string | null {

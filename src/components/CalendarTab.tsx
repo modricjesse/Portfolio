@@ -73,7 +73,6 @@ export function CalendarTab({
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  // Form state
   const [editingEventId, setEditingEventId] = useState<string | null>(null);
   const [summary, setSummary] = useState('');
   const [eventDate, setEventDate] = useState(getTodayDateString());
@@ -84,7 +83,6 @@ export function CalendarTab({
   const [inviteHost, setInviteHost] = useState(true);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
 
-  // Explicit confirmation modal state (mandatory for all mutations)
   const [pendingAction, setPendingAction] = useState<PendingCalendarAction | null>(
     null,
   );
@@ -398,21 +396,21 @@ export function CalendarTab({
 
   if (!calendarAccessToken) {
     return (
-      <div className="mt-6 rounded-xl border border-[rgba(225,242,230,0.14)] bg-[#0b1010] p-6 sm:p-8">
+      <div className="mt-6 rounded-md border border-white/[0.08] bg-[#09090b] p-6 sm:p-8">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#c9f36a]">
+            <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#93c5fd]">
               <CalendarIcon className="h-4 w-4" aria-hidden="true" />
               Google Calendar Scheduling
             </p>
-            <h4 className="mt-2 text-xl font-bold text-[#f3f5ef]">
+            <h4 className="mt-2 font-display text-xl font-semibold text-[#f4f4f0]">
               Connect Google Calendar to check availability &amp; manage sessions
             </h4>
-            <p className="mt-2 text-sm leading-relaxed text-[#a7b4ad]">
+            <p className="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
               Authorize calendar access in memory for this session to view upcoming events, inspect free/busy time slots, and schedule or reschedule sessions with explicit confirmation before any change is saved.
             </p>
             {errorMessage && (
-              <p role="alert" className="mt-3 text-sm text-[#ff9b70]">
+              <p role="alert" className="mt-3 text-sm text-amber-200">
                 {errorMessage}
               </p>
             )}
@@ -433,11 +431,11 @@ export function CalendarTab({
 
   return (
     <div className="mt-6 space-y-6">
-      <div className="flex flex-col gap-4 rounded-xl border border-[rgba(225,242,230,0.12)] bg-[#0b1010] p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 rounded-md border border-white/[0.08] bg-[#09090b] p-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-3">
           <label
             htmlFor="cal-select"
-            className="text-xs font-bold uppercase tracking-wider text-[#9fb0a7]"
+            className="font-mono text-[11px] uppercase tracking-wider text-[#71717a]"
           >
             Active Calendar
           </label>
@@ -445,7 +443,7 @@ export function CalendarTab({
             id="cal-select"
             value={selectedCalendarId}
             onChange={(e) => setSelectedCalendarId(e.target.value)}
-            className="rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#111a19] px-3 py-2 text-sm font-medium text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+            className="rounded-md border border-white/[0.12] bg-[#111114] px-3 py-2 text-sm font-medium text-[#f4f4f0] focus:border-white/35 focus:outline-none"
           >
             {calendars.length === 0 ? (
               <option value="primary">Primary Calendar</option>
@@ -464,7 +462,7 @@ export function CalendarTab({
           type="button"
           onClick={() => void loadCalendarData(selectedCalendarId)}
           disabled={loading}
-          className="inline-flex min-h-[40px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.18)] px-3.5 py-2 text-xs font-semibold text-[#f3f5ef] hover:border-[#c9f36a] hover:text-[#c9f36a] disabled:opacity-60 cursor-pointer self-start sm:self-auto"
+          className="inline-flex min-h-[38px] items-center gap-2 rounded-md border border-white/[0.12] px-3.5 py-2 text-xs font-medium text-[#f4f4f0] hover:border-white/30 disabled:opacity-60 cursor-pointer self-start sm:self-auto"
         >
           <RefreshCw
             className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -477,7 +475,7 @@ export function CalendarTab({
       {errorMessage && (
         <div
           role="alert"
-          className="rounded-lg border border-[#ff9b70]/40 bg-[#ff9b70]/10 px-4 py-3 text-sm text-[#ffd5c2]"
+          className="rounded-md border border-amber-400/35 bg-amber-400/10 px-4 py-3 text-sm text-amber-100"
         >
           {errorMessage}
         </div>
@@ -486,7 +484,7 @@ export function CalendarTab({
       {statusMessage && (
         <div
           role="status"
-          className="rounded-lg border border-[#c9f36a]/40 bg-[#c9f36a]/10 px-4 py-3 text-sm text-[#e7f8bc]"
+          className="rounded-md border border-emerald-400/35 bg-emerald-400/10 px-4 py-3 text-sm text-emerald-100"
         >
           {statusMessage}
         </div>
@@ -499,14 +497,14 @@ export function CalendarTab({
           noValidate
         >
           <div className="flex items-center justify-between gap-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#9fb0a7]">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#71717a]">
               {editingEventId ? 'Reschedule or Edit Event' : 'Book Collaboration Session'}
             </h4>
             {editingEventId && (
               <button
                 type="button"
                 onClick={resetForm}
-                className="text-xs font-semibold text-[#c9f36a] hover:underline cursor-pointer"
+                className="text-xs font-medium text-[#93c5fd] hover:underline cursor-pointer"
               >
                 Cancel edit
               </button>
@@ -516,20 +514,20 @@ export function CalendarTab({
           <div>
             <label
               htmlFor="cal-summary"
-              className="block text-xs font-semibold text-[#d7e1db]"
+              className="block text-xs font-medium text-[#d4d4d8]"
             >
               Session Title
             </label>
             <input
               id="cal-summary"
               type="text"
-              placeholder="e.g., Frontend sprint kickoff or NVIDIA DLI brief"
+              placeholder="e.g., Full-stack sprint kickoff or NVIDIA DLI brief"
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#0b1010] px-3.5 py-2.5 text-sm text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-white/[0.12] bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f4f4f0] focus:border-white/35 focus:outline-none"
             />
             {formErrors.summary && (
-              <p className="mt-1 text-xs text-[#ff9b70]">{formErrors.summary}</p>
+              <p className="mt-1 text-xs text-amber-200">{formErrors.summary}</p>
             )}
           </div>
 
@@ -537,7 +535,7 @@ export function CalendarTab({
             <div>
               <label
                 htmlFor="cal-date"
-                className="block text-xs font-semibold text-[#d7e1db]"
+                className="block text-xs font-medium text-[#d4d4d8]"
               >
                 Date
               </label>
@@ -546,17 +544,17 @@ export function CalendarTab({
                 type="date"
                 value={eventDate}
                 onChange={(e) => setEventDate(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#0b1010] px-3 py-2.5 text-sm text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-white/[0.12] bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f4f4f0] focus:border-white/35 focus:outline-none"
               />
               {formErrors.date && (
-                <p className="mt-1 text-xs text-[#ff9b70]">{formErrors.date}</p>
+                <p className="mt-1 text-xs text-amber-200">{formErrors.date}</p>
               )}
             </div>
 
             <div>
               <label
                 htmlFor="cal-start"
-                className="block text-xs font-semibold text-[#d7e1db]"
+                className="block text-xs font-medium text-[#d4d4d8]"
               >
                 Start Time
               </label>
@@ -565,17 +563,17 @@ export function CalendarTab({
                 type="time"
                 value={startTime}
                 onChange={(e) => setStartTime(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#0b1010] px-3 py-2.5 text-sm text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-white/[0.12] bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f4f4f0] focus:border-white/35 focus:outline-none"
               />
               {formErrors.startTime && (
-                <p className="mt-1 text-xs text-[#ff9b70]">{formErrors.startTime}</p>
+                <p className="mt-1 text-xs text-amber-200">{formErrors.startTime}</p>
               )}
             </div>
 
             <div>
               <label
                 htmlFor="cal-end"
-                className="block text-xs font-semibold text-[#d7e1db]"
+                className="block text-xs font-medium text-[#d4d4d8]"
               >
                 End Time
               </label>
@@ -584,10 +582,10 @@ export function CalendarTab({
                 type="time"
                 value={endTime}
                 onChange={(e) => setEndTime(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#0b1010] px-3 py-2.5 text-sm text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+                className="mt-1.5 w-full rounded-md border border-white/[0.12] bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f4f4f0] focus:border-white/35 focus:outline-none"
               />
               {formErrors.endTime && (
-                <p className="mt-1 text-xs text-[#ff9b70]">{formErrors.endTime}</p>
+                <p className="mt-1 text-xs text-amber-200">{formErrors.endTime}</p>
               )}
             </div>
           </div>
@@ -595,7 +593,7 @@ export function CalendarTab({
           {slotConflict && (
             <div
               role="status"
-              className="flex items-start gap-2 rounded-lg border border-[#ff9b70]/40 bg-[#ff9b70]/10 px-3.5 py-2.5 text-xs text-[#ffd5c2]"
+              className="flex items-start gap-2 rounded-md border border-amber-400/35 bg-amber-400/10 px-3.5 py-2.5 text-xs text-amber-100"
             >
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
@@ -607,24 +605,24 @@ export function CalendarTab({
           <div>
             <label
               htmlFor="cal-location"
-              className="block text-xs font-semibold text-[#d7e1db]"
+              className="block text-xs font-medium text-[#d4d4d8]"
             >
               Location or Meeting Link
             </label>
             <input
               id="cal-location"
               type="text"
-              placeholder="e.g., Google Meet or Lagos"
+              placeholder="e.g., Google Meet or Zoom"
               value={location}
               onChange={(e) => setLocation(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#0b1010] px-3.5 py-2.5 text-sm text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-white/[0.12] bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f4f4f0] focus:border-white/35 focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="cal-description"
-              className="block text-xs font-semibold text-[#d7e1db]"
+              className="block text-xs font-medium text-[#d4d4d8]"
             >
               Agenda / Notes
             </label>
@@ -634,43 +632,43 @@ export function CalendarTab({
               placeholder="Share agenda topics, prototype links, or goals…"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="mt-1.5 w-full rounded-lg border border-[rgba(225,242,230,0.18)] bg-[#0b1010] px-3.5 py-2.5 text-sm text-[#f3f5ef] focus:border-[#c9f36a] focus:outline-none"
+              className="mt-1.5 w-full rounded-md border border-white/[0.12] bg-[#09090b] px-3.5 py-2.5 text-sm text-[#f4f4f0] focus:border-white/35 focus:outline-none"
             />
           </div>
 
-          <label className="flex items-center gap-2.5 text-xs font-medium text-[#d7e1db] cursor-pointer">
+          <label className="flex items-center gap-2.5 text-xs font-medium text-[#d4d4d8] cursor-pointer">
             <input
               type="checkbox"
               checked={inviteHost}
               onChange={(e) => setInviteHost(e.target.checked)}
-              className="h-4 w-4 rounded border-[rgba(225,242,230,0.3)] bg-[#0b1010] accent-[#c9f36a]"
+              className="h-4 w-4 rounded border-white/25 bg-[#09090b] accent-[#f4f4f0]"
             />
-            Invite Jesse Modric ({PROFILE.email}) as attendee
+            Invite {PROFILE.fullName} ({PROFILE.email}) as attendee
           </label>
 
           <button
             type="submit"
             disabled={loading || mutating}
-            className="min-h-[44px] rounded-lg bg-[#c9f36a] px-5 py-2.5 text-sm font-bold text-[#0b1010] transition-transform duration-150 hover:-translate-y-0.5 disabled:opacity-60 cursor-pointer"
+            className="min-h-[44px] rounded-md bg-[#f4f4f0] px-5 py-2.5 text-sm font-semibold text-[#09090b] transition-colors hover:bg-white disabled:opacity-60 cursor-pointer"
           >
             {editingEventId ? 'Review & update event' : 'Review & schedule session'}
           </button>
         </form>
 
         <div className="space-y-6 lg:col-span-6">
-          <div className="rounded-xl border border-[rgba(225,242,230,0.12)] bg-[#0b1010] p-4">
+          <div className="rounded-md border border-white/[0.08] bg-[#09090b] p-4">
             <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#9fb0a7]">
+              <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#71717a]">
                 Free / Busy on {eventDate}
               </h4>
-              <Clock className="h-4 w-4 text-[#8ee0c1]" aria-hidden="true" />
+              <Clock className="h-4 w-4 text-[#93c5fd]" aria-hidden="true" />
             </div>
             {busyPeriods.length === 0 ? (
-              <p className="mt-2 text-xs text-[#a7b4ad]">
+              <p className="mt-2 text-xs text-[#a1a1aa]">
                 No busy blocks reported on {selectedCalendarLabel} for {eventDate}.
               </p>
             ) : (
-              <ul className="mt-2.5 space-y-1.5 text-xs text-[#d7e1db]">
+              <ul className="mt-2.5 space-y-1.5 text-xs text-[#d4d4d8]">
                 {busyPeriods.map((period, idx) => {
                   const s = new Date(period.start).toLocaleTimeString('en-US', {
                     hour: 'numeric',
@@ -683,10 +681,10 @@ export function CalendarTab({
                   return (
                     <li
                       key={`${period.start}-${idx}`}
-                      className="flex items-center justify-between border-b border-[rgba(225,242,230,0.08)] pb-1 last:border-b-0 last:pb-0"
+                      className="flex items-center justify-between border-b border-white/[0.06] pb-1 last:border-b-0 last:pb-0"
                     >
-                      <span className="text-[#ff9b70] font-semibold">Busy</span>
-                      <span>
+                      <span className="font-medium text-amber-200">Busy</span>
+                      <span className="font-mono tabular-nums">
                         {s} – {e}
                       </span>
                     </li>
@@ -697,31 +695,31 @@ export function CalendarTab({
           </div>
 
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#9fb0a7]">
+            <h4 className="font-mono text-[11px] uppercase tracking-wider text-[#71717a]">
               Upcoming Events ({events.length})
             </h4>
             {loading && events.length === 0 ? (
-              <p className="mt-3 text-sm text-[#a7b4ad]">
+              <p className="mt-3 text-sm text-[#a1a1aa]">
                 Loading upcoming calendar events…
               </p>
             ) : events.length === 0 ? (
-              <p className="mt-3 text-sm text-[#a7b4ad]">
+              <p className="mt-3 text-sm text-[#a1a1aa]">
                 No upcoming events on {selectedCalendarLabel}. Use the form to schedule one.
               </p>
             ) : (
-              <div className="mt-3 divide-y divide-[rgba(225,242,230,0.12)] border-y border-[rgba(225,242,230,0.12)]">
+              <div className="mt-3 divide-y divide-white/[0.08] border-y border-white/[0.08]">
                 {events.map((evt) => (
                   <div key={evt.id} className="py-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#f3f5ef]">
+                        <p className="text-sm font-semibold text-[#f4f4f0]">
                           {evt.summary || 'Untitled event'}
                         </p>
-                        <p className="mt-0.5 text-xs text-[#c9f36a]">
+                        <p className="mt-0.5 font-mono text-xs text-[#93c5fd]">
                           {formatEventTimeRange(evt)}
                         </p>
                         {evt.location && (
-                          <p className="mt-1 text-xs text-[#9fb0a7]">
+                          <p className="mt-1 text-xs text-[#71717a]">
                             Location: {evt.location}
                           </p>
                         )}
@@ -734,7 +732,7 @@ export function CalendarTab({
                             target="_blank"
                             rel="noopener noreferrer"
                             aria-label={`Open '${evt.summary || 'event'}' in Google Calendar`}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(225,242,230,0.15)] text-[#a7b4ad] hover:border-[#8ee0c1] hover:text-[#8ee0c1]"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.12] text-[#a1a1aa] hover:border-white/30 hover:text-[#f4f4f0]"
                           >
                             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                           </a>
@@ -743,7 +741,7 @@ export function CalendarTab({
                           type="button"
                           onClick={() => handleStartEdit(evt)}
                           aria-label={`Edit event '${evt.summary || 'event'}'`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(225,242,230,0.15)] text-[#a7b4ad] hover:border-[#c9f36a] hover:text-[#c9f36a] cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.12] text-[#a1a1aa] hover:border-white/30 hover:text-[#f4f4f0] cursor-pointer"
                         >
                           <Pencil className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -751,14 +749,14 @@ export function CalendarTab({
                           type="button"
                           onClick={() => handleRequestDelete(evt)}
                           aria-label={`Delete event '${evt.summary || 'event'}'`}
-                          className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(225,242,230,0.15)] text-[#a7b4ad] hover:border-[#ff9b70] hover:text-[#ff9b70] cursor-pointer"
+                          className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/[0.12] text-[#a1a1aa] hover:border-amber-400/50 hover:text-amber-200 cursor-pointer"
                         >
                           <Trash2 className="h-4 w-4" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
                     {evt.description && (
-                      <p className="mt-2 line-clamp-2 text-xs text-[#b5c2bb]">
+                      <p className="mt-2 line-clamp-2 text-xs text-[#a1a1aa]">
                         {evt.description}
                       </p>
                     )}
@@ -772,22 +770,22 @@ export function CalendarTab({
 
       {pendingAction && confirmationCopy && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1010]/80 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#09090b]/80 p-4 backdrop-blur-xs"
           role="presentation"
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="calendar-confirm-title"
-            className="w-full max-w-md rounded-2xl border border-[rgba(225,242,230,0.2)] bg-[#111a19] p-6 shadow-2xl"
+            className="w-full max-w-md rounded-lg border border-white/[0.16] bg-[#111114] p-6 shadow-2xl"
           >
             <h4
               id="calendar-confirm-title"
-              className="text-lg font-bold text-[#f3f5ef]"
+              className="font-display text-lg font-semibold text-[#f4f4f0]"
             >
               {confirmationCopy.title}
             </h4>
-            <p className="mt-2 text-sm leading-relaxed text-[#b5c2bb]">
+            <p className="mt-2 text-sm leading-relaxed text-[#a1a1aa]">
               {confirmationCopy.description}
             </p>
             <div className="mt-6 flex flex-wrap justify-end gap-3">
@@ -795,7 +793,7 @@ export function CalendarTab({
                 type="button"
                 onClick={() => setPendingAction(null)}
                 disabled={mutating}
-                className="min-h-[42px] rounded-lg border border-[rgba(225,242,230,0.2)] px-4 py-2 text-sm font-semibold text-[#f3f5ef] hover:border-[#f3f5ef] cursor-pointer"
+                className="min-h-[42px] rounded-md border border-white/[0.14] px-4 py-2 text-sm font-medium text-[#f4f4f0] hover:border-white/30 cursor-pointer"
               >
                 Cancel
               </button>
@@ -803,10 +801,10 @@ export function CalendarTab({
                 type="button"
                 onClick={() => void handleConfirmMutation()}
                 disabled={mutating}
-                className={`min-h-[42px] rounded-lg px-4 py-2 text-sm font-bold cursor-pointer disabled:opacity-60 ${
+                className={`min-h-[42px] rounded-md px-4 py-2 text-sm font-semibold cursor-pointer disabled:opacity-60 ${
                   confirmationCopy.tone === 'danger'
-                    ? 'bg-[#ff9b70] text-[#0b1010]'
-                    : 'bg-[#c9f36a] text-[#0b1010]'
+                    ? 'bg-amber-400 text-[#09090b]'
+                    : 'bg-[#f4f4f0] text-[#09090b]'
                 }`}
               >
                 {mutating ? 'Applying…' : confirmationCopy.confirmLabel}

@@ -1,7 +1,8 @@
-export type LensMode = 'all' | 'build' | 'ai' | 'web3';
+import { toProjectSlug } from './routerLogic';
+
 export type PillarKey = 'build' | 'ai' | 'web3';
-export type SortOrder = 'relevance' | 'newest' | 'oldest';
-export type ProjectSourceFilter = 'all' | 'featured' | 'github';
+export type ProjectCategoryFilter = 'all' | 'live' | 'web3' | 'systems';
+export type SortOrder = 'featured' | 'newest' | 'az';
 
 export interface GithubRepoDto {
   id: number;
@@ -22,55 +23,32 @@ export interface GithubRepoDto {
 
 export interface PortfolioProject {
   id: string;
+  slug: string;
+  repoName?: string;
   numberLabel: string;
   category: string;
   title: string;
+  tagline: string;
   summary: string;
   details: string;
-  deliverables: string[];
+  highlights: string[];
   pillars: PillarKey[];
   tags: string[];
   date?: string;
   yearLabel?: string;
   statusLabel: string;
-  linkLabel: string;
-  linkHref: string;
-  secondaryLinkLabel?: string;
-  secondaryLinkHref?: string;
-  isExternal?: boolean;
+  liveUrl?: string;
+  repoUrl?: string;
+  isLiveDeployed?: boolean;
   isCustomDb?: boolean;
   isGithub?: boolean;
   isFork?: boolean;
-  source?: 'featured' | 'github' | 'custom';
+  stars?: number;
+  forks?: number;
+  primaryLanguage?: string;
+  featuredRank?: number;
+  source?: 'curated' | 'github' | 'custom';
   dbId?: number;
-}
-
-export interface LensSummary {
-  tag: string;
-  text: string;
-}
-
-export const LENS_SUMMARIES: Record<LensMode, LensSummary> = {
-  all: {
-    tag: 'Hybrid Mode',
-    text: 'Viewing the full picture: frontend & Python builds, NVIDIA DLI instruction, and Web3 ecosystem strategy.',
-  },
-  build: {
-    tag: 'Build · Dev Lens',
-    text: 'Spotlighting React, TypeScript, Python & SQL projects—including Rudani.vercel.app and my UNN blockchain thesis.',
-  },
-  ai: {
-    tag: 'Teach · AI Lens',
-    text: 'Spotlighting NVIDIA DLI instruction, RunTechSpace RAG & multimodal workshops, and Python mentorship.',
-  },
-  web3: {
-    tag: 'Narrate · Web3 & Copy Lens',
-    text: 'Spotlighting Busha education, X threads, crypto-security campaigns, CoW DAO / 0G Labs / Pharos coverage, and copywriting.',
-  },
-};
-
-export function getLensSummary(lens: LensMode): LensSummary {
-  return LENS_SUMMARIES[lens];
 }
 
 export function sanitizeHttpUrl(url: string | null | undefined): string | null {
@@ -101,7 +79,7 @@ export function classifyGithubRepoPillars(repo: GithubRepoDto): PillarKey[] {
   const pillars: PillarKey[] = ['build'];
 
   if (
-    /\b(web3|blockchain|solana|stellar|soroban|rwa|tokeniz|crypto|defi|dao|rust)\b/.test(
+    /\b(web3|blockchain|solana|stellar|soroban|rwa|tokeniz|crypto|defi|dao|rust|prism|xelma|hospital)\b/.test(
       haystack,
     )
   ) {
@@ -130,34 +108,83 @@ function formatMonthYear(isoDate: string | undefined): string | undefined {
   });
 }
 
-export function mapGithubReposToPortfolio(
-  repos: GithubRepoDto[],
-  startNumber = 7,
+function isRealLiveAppUrl(url: string | null, repoUrl: string): boolean {
+  if (!url) return false;
+  if (url.toLowerCase() === repoUrl.toLowerCase()) return false;
+  try {
+    const parsed = new URL(url);
+    return parsed.hostname !== 'github.com';
+  } catch {
+    return false;
+  }
+}
+
+export function buildUnifiedProjects(
+  curatedProjects: PortfolioProject[],
+  githubRepos: GithubRepoDto[],
+  customProjects: PortfolioProject[] = [],
 ): PortfolioProject[] {
-  return repos.map((repo, index) => {
+  const repoByNameLower = new Map<string, GithubRepoDto>();
+  for (const repo of githubRepos) {
+    repoByNameLower.set(repo.name.toLowerCase(), repo);
+  }
+
+  const matchedRepoIds = new Set<number>();
+
+  // 1. Enrich curated builds with live telemetry from GitHub API
+  const enrichedCurated = curatedProjects.map((project, index) => {
+    const matchedRepo = project.repoName
+      ? repoByNameLower.get(project.repoName.toLowerCase())
+      : undefined;
+
+    if (matchedRepo) {
+      matchedRepoIds.add(matchedRepo.id);
+      const safeRepoUrl = sanitizeHttpUrl(matchedRepo.htmlUrl) ?? project.repoUrl;
+      const safeHomepage = sanitizeHttpUrl(matchedRepo.homepage);
+      const resolvedLiveUrl =
+        project.liveUrl ??
+        (safeHomepage && safeRepoUrl && isRealLiveAppUrl(safeHomepage, safeRepoUrl)
+          ? safeHomepage
+          : undefined);
+      const formattedDate = matchedRepo.pushedAt
+        ? matchedRepo.pushedAt.slice(0, 10)
+        : project.date;
+
+      return {
+        ...project,
+        numberLabel: String(index + 1).padStart(2, '0'),
+        repoUrl: safeRepoUrl,
+        liveUrl: resolvedLiveUrl,
+        isLiveDeployed: Boolean(resolvedLiveUrl),
+        date: formattedDate,
+        yearLabel: formatMonthYear(matchedRepo.pushedAt) ?? project.yearLabel,
+        stars: matchedRepo.stargazersCount,
+        forks: matchedRepo.forksCount,
+        primaryLanguage: matchedRepo.language ?? project.primaryLanguage,
+        isGithub: true,
+        isFork: matchedRepo.fork,
+      };
+    }
+
+    return {
+      ...project,
+      numberLabel: String(index + 1).padStart(2, '0'),
+    };
+  });
+
+  // 2. Append any additional live GitHub repos not already in curated showcase (skip raw boilerplate like portfolio mirrors)
+  const ignoredAutoNames = new Set(['portfolio', 'project', 'modricjesse.github.io']);
+  const extraGithubProjects: PortfolioProject[] = [];
+
+  for (const repo of githubRepos) {
+    if (matchedRepoIds.has(repo.id)) continue;
+    if (ignoredAutoNames.has(repo.name.toLowerCase())) continue;
+
     const safeRepoUrl = sanitizeHttpUrl(repo.htmlUrl) ?? 'https://github.com/Modricjesse';
-    const safeHomepageUrl = sanitizeHttpUrl(repo.homepage);
-    const formattedPushDate = repo.pushedAt ? repo.pushedAt.slice(0, 10) : undefined;
-    const yearLabel = formatMonthYear(repo.pushedAt);
-    const kindLabel = repo.fork ? 'GitHub Fork' : 'GitHub Repository';
-    const category = repo.language ? `${kindLabel} · ${repo.language}` : kindLabel;
-
-    const summary =
-      repo.description && repo.description.trim().length > 0
-        ? repo.description.trim()
-        : `Public ${repo.fork ? 'forked ' : ''}repository${
-            repo.language ? ` written in ${repo.language}` : ''
-          } on GitHub (${repo.fullName})${
-            safeHomepageUrl ? ' with a live deployment link' : ''
-          }.`;
-
-    const deliverables: string[] = [
-      `Repository: ${repo.fullName}`,
-      `Type: ${repo.fork ? 'Forked GitHub repository' : 'Original GitHub repository'}`,
-      `Primary language: ${repo.language ?? 'Multi-language / Config'}`,
-      ...(formattedPushDate ? [`Last pushed: ${formattedPushDate}`] : []),
-      ...(safeHomepageUrl ? [`Live URL: ${safeHomepageUrl}`] : []),
-    ];
+    const safeHomepage = sanitizeHttpUrl(repo.homepage);
+    const liveUrl = isRealLiveAppUrl(safeHomepage, safeRepoUrl) ? safeHomepage! : undefined;
+    const formattedDate = repo.pushedAt ? repo.pushedAt.slice(0, 10) : undefined;
+    const pillars = classifyGithubRepoPillars(repo);
 
     const tagSet = new Set<string>();
     if (repo.language) tagSet.add(repo.language);
@@ -165,61 +192,72 @@ export function mapGithubReposToPortfolio(
       if (topic.trim()) tagSet.add(topic.trim());
       if (tagSet.size >= 4) break;
     }
-    tagSet.add(repo.fork ? 'Fork' : 'Source');
-    tagSet.add('GitHub');
+    if (tagSet.size === 0) tagSet.add('GitHub');
 
-    const pillars = classifyGithubRepoPillars(repo);
+    const summary =
+      repo.description && repo.description.trim().length > 0
+        ? repo.description.trim()
+        : `Live public repository on GitHub (${repo.fullName})${
+            repo.language ? ` built with ${repo.language}` : ''
+          }.`;
 
-    return {
+    extraGithubProjects.push({
       id: `github-${repo.id}`,
-      numberLabel: String(startNumber + index).padStart(2, '0'),
-      category,
+      slug: toProjectSlug(repo.name) || `repo-${repo.id}`,
+      repoName: repo.name,
+      numberLabel: String(enrichedCurated.length + extraGithubProjects.length + 1).padStart(2, '0'),
+      category: repo.language ? `${repo.language} Repository` : 'Open Source Repository',
       title: repo.name,
+      tagline: liveUrl ? 'Live deployment & open-source code' : 'Public GitHub repository',
       summary,
-      details: `${summary} Synced live from github.com/${repo.fullName}${
-        repo.stargazersCount > 0 ? ` (${repo.stargazersCount} stars)` : ''
-      }.`,
-      deliverables,
+      details: `${summary} Maintained under github.com/${repo.fullName} and synced directly from the live GitHub API.`,
+      highlights: [
+        `Live repository hosted at ${safeRepoUrl}`,
+        `Primary stack: ${repo.language ?? 'Multi-language / Config'}`,
+        ...(liveUrl ? [`Production deployment live at ${liveUrl}`] : []),
+        ...(formattedDate ? [`Latest repository push: ${formattedDate}`] : []),
+      ],
       pillars,
       tags: Array.from(tagSet),
-      date: formattedPushDate,
-      yearLabel,
-      statusLabel: repo.fork ? 'GitHub Fork' : 'GitHub Repo',
-      linkLabel: 'View on GitHub',
-      linkHref: safeRepoUrl,
-      secondaryLinkLabel:
-        safeHomepageUrl && safeHomepageUrl !== safeRepoUrl ? 'Live app' : undefined,
-      secondaryLinkHref:
-        safeHomepageUrl && safeHomepageUrl !== safeRepoUrl ? safeHomepageUrl : undefined,
-      isExternal: true,
+      date: formattedDate,
+      yearLabel: formatMonthYear(repo.pushedAt),
+      statusLabel: liveUrl ? 'Live App' : 'GitHub Source',
+      liveUrl,
+      repoUrl: safeRepoUrl,
+      isLiveDeployed: Boolean(liveUrl),
       isGithub: true,
       isFork: repo.fork,
+      stars: repo.stargazersCount,
+      forks: repo.forksCount,
+      primaryLanguage: repo.language ?? undefined,
       source: 'github',
-    };
-  });
+    });
+  }
+
+  // 3. Append any authenticated user custom projects
+  const offset = enrichedCurated.length + extraGithubProjects.length;
+  const numberedCustom = customProjects.map((proj, i) => ({
+    ...proj,
+    numberLabel: String(offset + i + 1).padStart(2, '0'),
+  }));
+
+  return [...enrichedCurated, ...extraGithubProjects, ...numberedCustom];
 }
 
-export function filterProjectsBySource(
+export function filterProjectsByCategory(
   projects: PortfolioProject[],
-  sourceFilter: ProjectSourceFilter,
+  filter: ProjectCategoryFilter,
 ): PortfolioProject[] {
-  if (sourceFilter === 'all') {
-    return projects;
+  if (filter === 'all') return projects;
+  if (filter === 'live') {
+    return projects.filter((p) => Boolean(p.liveUrl) || p.isLiveDeployed);
   }
-  if (sourceFilter === 'github') {
-    return projects.filter((project) => project.isGithub || project.source === 'github');
+  if (filter === 'web3') {
+    return projects.filter((p) => p.pillars.includes('web3'));
   }
-  return projects.filter((project) => !project.isGithub && project.source !== 'github');
-}
-
-export function filterProjectsByLens(
-  projects: PortfolioProject[],
-  lens: LensMode,
-): PortfolioProject[] {
-  if (lens === 'all') {
-    return projects;
-  }
-  return projects.filter((project) => project.pillars.includes(lens));
+  return projects.filter(
+    (p) => p.pillars.includes('build') && !p.pillars.includes('web3'),
+  );
 }
 
 function parseProjectTimestamp(dateStr: string | undefined, fallback: number): number {
@@ -231,7 +269,6 @@ function parseProjectTimestamp(dateStr: string | undefined, fallback: number): n
 export function sortProjects(
   projects: PortfolioProject[],
   sortOrder: SortOrder,
-  activeLens: LensMode = 'all',
 ): PortfolioProject[] {
   const indexed = projects.map((project, index) => ({ project, index }));
 
@@ -245,48 +282,34 @@ export function sortProjects(
     return indexed.map((entry) => entry.project);
   }
 
-  if (sortOrder === 'oldest') {
-    indexed.sort((a, b) => {
-      const diff =
-        parseProjectTimestamp(a.project.date, Number.MAX_SAFE_INTEGER) -
-        parseProjectTimestamp(b.project.date, Number.MAX_SAFE_INTEGER);
-      return diff !== 0 ? diff : a.index - b.index;
-    });
+  if (sortOrder === 'az') {
+    indexed.sort((a, b) => a.project.title.localeCompare(b.project.title));
     return indexed.map((entry) => entry.project);
   }
 
-  // Relevance: in 'all' mode preserve curated priority order; in a specific lens rank primary pillar matches ahead of secondary matches
-  if (activeLens !== 'all') {
-    indexed.sort((a, b) => {
-      const aRank = a.project.pillars.indexOf(activeLens);
-      const bRank = b.project.pillars.indexOf(activeLens);
-      const aScore = aRank === -1 ? Number.MAX_SAFE_INTEGER : aRank;
-      const bScore = bRank === -1 ? Number.MAX_SAFE_INTEGER : bRank;
-      return aScore !== bScore ? aScore - bScore : a.index - b.index;
-    });
-  }
-
+  // Featured: curated priority order first, then newest
   return indexed.map((entry) => entry.project);
 }
 
 export function filterAndSortProjects(
   projects: PortfolioProject[],
-  activeLens: LensMode,
+  filter: ProjectCategoryFilter,
   sortOrder: SortOrder,
-  sourceFilter: ProjectSourceFilter = 'all',
 ): PortfolioProject[] {
-  const bySource = filterProjectsBySource(projects, sourceFilter);
-  return sortProjects(filterProjectsByLens(bySource, activeLens), sortOrder, activeLens);
+  return sortProjects(filterProjectsByCategory(projects, filter), sortOrder);
 }
 
-export function isPillarHighlighted(
-  itemPillar: PillarKey,
-  activeLens: LensMode,
-): boolean {
-  if (activeLens === 'all') {
-    return true;
-  }
-  return itemPillar === activeLens;
+export function findProjectBySlug(
+  projects: PortfolioProject[],
+  slug: string,
+): PortfolioProject | undefined {
+  const target = toProjectSlug(slug);
+  return projects.find(
+    (p) =>
+      p.slug === target ||
+      (p.repoName && toProjectSlug(p.repoName) === target) ||
+      p.id.toLowerCase() === target,
+  );
 }
 
 export interface InquiryInput {
@@ -303,7 +326,7 @@ export interface ValidationResult {
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const VALID_INQUIRY_PILLARS = new Set(['build', 'ai', 'web3', 'hybrid']);
+const VALID_INQUIRY_PILLARS = new Set(['build', 'ai', 'web3', 'general']);
 const VALID_ENDORSEMENT_PILLARS = new Set(['build', 'ai', 'web3']);
 
 export function validateInquiryInput(input: InquiryInput): ValidationResult {
@@ -320,7 +343,7 @@ export function validateInquiryInput(input: InquiryInput): ValidationResult {
     errors.senderEmail = 'Please enter a valid email address.';
   }
   if (!VALID_INQUIRY_PILLARS.has(input.pillar)) {
-    errors.pillar = 'Please choose a collaboration track.';
+    errors.pillar = 'Please choose a collaboration area.';
   }
   if (subject.length < 3 || subject.length > 120) {
     errors.subject = 'Please add a concise subject (3–120 characters).';
@@ -355,7 +378,7 @@ export function validateEndorsementInput(input: EndorsementInput): ValidationRes
     errors.authorRole = 'Role or organization must be 2–100 characters.';
   }
   if (!VALID_ENDORSEMENT_PILLARS.has(input.pillar)) {
-    errors.pillar = 'Select Build, AI, or Web3.';
+    errors.pillar = 'Select Engineering, AI, or Web3.';
   }
   if (quote.length < 12 || quote.length > 420) {
     errors.quote = 'Endorsement note must be 12–420 characters.';
@@ -386,7 +409,7 @@ export function validateProjectInput(input: CustomProjectInput): ValidationResul
     errors.categoryLabel = 'Category label must be 3–60 characters.';
   }
   if (!VALID_ENDORSEMENT_PILLARS.has(input.pillar)) {
-    errors.pillar = 'Select Build, AI, or Web3.';
+    errors.pillar = 'Select Engineering, AI, or Web3.';
   }
   if (input.summary.trim().length < 15 || input.summary.trim().length > 500) {
     errors.summary = 'Summary must be 15–500 characters.';
@@ -398,8 +421,8 @@ export function validateProjectInput(input: CustomProjectInput): ValidationResul
     errors.linkLabel = 'Link label must be 2–60 characters.';
   }
   const url = input.linkUrl.trim();
-  if (!url.startsWith('https://') && !url.startsWith('http://') && !url.startsWith('#')) {
-    errors.linkUrl = 'Link URL must start with https://, http://, or #.';
+  if (!url.startsWith('https://') && !url.startsWith('http://')) {
+    errors.linkUrl = 'Link URL must start with https:// or http://.';
   }
 
   return {

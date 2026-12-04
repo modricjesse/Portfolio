@@ -1,11 +1,9 @@
 import { useState } from 'react';
-import { ArrowUpRight, CheckCircle2, ShieldAlert } from 'lucide-react';
-import type { PillarKey } from '../utils/portfolioLogic';
+import { ArrowRight, CheckCircle2, ShieldAlert } from 'lucide-react';
 import type { PagePath } from '../utils/routerLogic';
 
 interface Web3HubPageProps {
   onNavigate: (path: PagePath) => void;
-  onOpenPillarWork: (pillar: PillarKey) => void;
 }
 
 interface ThreadTopic {
@@ -20,9 +18,9 @@ const THREAD_TOPICS: ThreadTopic[] = [
   {
     id: 'busha',
     ecosystem: 'Busha · Everyday Rails',
-    title: 'Self-custody & Naira on/off-ramping without friction',
+    title: 'Self-custody & local rails without friction',
     summary:
-      'Helping Nigerian retail users move confidently between local bank rails and BTC, ETH, SOL, and XLM with zero guesswork.',
+      'Helping retail users move confidently between local bank rails and BTC, ETH, SOL, and XLM with clear, actionable checklists.',
     keyPoints: [
       'Always match the exact deposit network (e.g. SOL vs ERC-20) before confirming transfers.',
       'Separate long-term cold storage from day-to-day liquidity balances.',
@@ -43,7 +41,7 @@ const THREAD_TOPICS: ThreadTopic[] = [
   },
   {
     id: '0g-pharos',
-    ecosystem: '0G Labs & Pharos · Infra',
+    ecosystem: '0G Labs & Pharos · Infrastructure',
     title: 'Modular data availability & high-throughput L1 primitives',
     summary:
       'Breaking down how decentralized AI pipelines (0G Labs), market dashboards (SoSoValue), and fast execution layers (Pharos) fit together.',
@@ -64,7 +62,8 @@ interface SecurityQuestion {
 
 const SECURITY_QUIZ: SecurityQuestion[] = [
   {
-    prompt: 'You receive a DM claiming your Busha or self-custody wallet needs "urgent KYC sync" via an external link asking for your 12-word phrase. What do you do?',
+    prompt:
+      'You receive a DM claiming your Busha or self-custody wallet needs "urgent KYC sync" via an external link asking for your 12-word phrase. What do you do?',
     options: [
       'Enter the phrase quickly so the account is not locked',
       'Ignore and block immediately — real teams never ask for seed phrases',
@@ -75,7 +74,8 @@ const SECURITY_QUIZ: SecurityQuestion[] = [
       'Never enter your recovery phrase anywhere outside your trusted hardware or wallet restore screen. Legitimate support teams never request seed words.',
   },
   {
-    prompt: 'Before bridging or sending USDC to a Naira off-ramp wallet, which check prevents permanent loss?',
+    prompt:
+      'Before bridging or sending USDC to an off-ramp wallet, which check prevents permanent loss?',
     options: [
       'Confirming the destination network matches the sender network (e.g., Base, Solana, or Stellar)',
       'Sending the maximum balance first so gas feels smaller',
@@ -87,7 +87,7 @@ const SECURITY_QUIZ: SecurityQuestion[] = [
   },
 ];
 
-export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) {
+export function Web3HubPage({ onNavigate }: Web3HubPageProps) {
   const [activeTopicId, setActiveTopicId] = useState<string>(THREAD_TOPICS[0].id);
   const [answers, setAnswers] = useState<Record<number, number>>({});
 
@@ -95,23 +95,22 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
     THREAD_TOPICS.find((t) => t.id === activeTopicId) ?? THREAD_TOPICS[0];
 
   return (
-    <section className="py-16 sm:py-20">
-      <div className="mx-auto max-w-[1160px] px-5 sm:px-6 space-y-12">
-        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <section className="bg-[#09090b] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1160px] px-5 sm:px-6 space-y-14">
+        <header className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-bold tracking-wide text-[#ff9b70]">
-              07. Web3 &amp; Busha Strategy Hub
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#93c5fd]">
+              Busha Web3 Education &amp; Protocol Strategy
             </p>
-            <h1 className="mt-2 text-4xl font-extrabold tracking-tight text-[#f3f5ef] sm:text-5xl text-balance">
-              Turning protocol depth
-              <br />
-              into plain English.
+            <h1 className="mt-3 font-display text-4xl font-semibold tracking-tight text-[#f4f4f0] sm:text-5xl text-balance">
+              Turning protocol depth into plain English.
             </h1>
           </div>
-          <p className="max-w-md text-sm leading-relaxed text-[#a7b4ad]">
-            Interactive breakdowns from my Busha educational series, CoW DAO / 0G Labs / Pharos coverage, and a quick crypto-security check.
+          <p className="max-w-md text-sm leading-relaxed text-[#a1a1aa]">
+            Interactive breakdowns from my Busha educational series, CoW DAO / 0G Labs / Pharos
+            coverage, and a quick crypto-security check.
           </p>
-        </div>
+        </header>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-5">
@@ -122,31 +121,35 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
                   key={topic.id}
                   type="button"
                   onClick={() => setActiveTopicId(topic.id)}
-                  className={`w-full rounded-2xl border p-5 text-left transition-all duration-150 cursor-pointer ${
+                  className={`w-full rounded-lg border p-5 text-left transition-colors duration-150 cursor-pointer ${
                     selected
-                      ? 'border-[rgba(255,155,112,0.55)] bg-[#14201e]'
-                      : 'border-[rgba(225,242,230,0.13)] bg-[#111a19] hover:border-[rgba(255,155,112,0.35)]'
+                      ? 'border-white/[0.28] bg-[#16161b]'
+                      : 'border-white/[0.08] bg-[#111114] hover:border-white/[0.18]'
                   }`}
                 >
-                  <p className="text-xs font-bold text-[#ff9b70]">{topic.ecosystem}</p>
-                  <h2 className="mt-2 text-lg font-bold text-[#f3f5ef]">{topic.title}</h2>
+                  <p className="font-mono text-xs text-[#93c5fd]">{topic.ecosystem}</p>
+                  <h2 className="mt-2 font-display text-lg font-semibold text-[#f4f4f0]">
+                    {topic.title}
+                  </h2>
                 </button>
               );
             })}
           </div>
 
-          <div className="rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-6 sm:p-8 lg:col-span-7">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#ff9b70]">
+          <div className="rounded-lg border border-white/[0.08] bg-[#111114] p-7 sm:p-8 lg:col-span-7">
+            <p className="font-mono text-xs uppercase tracking-wider text-[#93c5fd]">
               {activeTopic.ecosystem}
             </p>
-            <h2 className="mt-2 text-2xl font-bold text-[#f3f5ef]">{activeTopic.title}</h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#d7e1db]">
+            <h2 className="mt-2 font-display text-2xl font-semibold text-[#f4f4f0]">
+              {activeTopic.title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#d4d4d8]">
               {activeTopic.summary}
             </p>
-            <ul className="mt-6 space-y-3 border-t border-[rgba(225,242,230,0.12)] pt-5 text-sm text-[#c8d4cd]">
+            <ul className="mt-6 space-y-3 border-t border-white/[0.08] pt-5 text-sm text-[#a1a1aa]">
               {activeTopic.keyPoints.map((point, idx) => (
-                <li key={idx} className="flex gap-2.5">
-                  <span className="font-mono text-xs font-bold text-[#ff9b70]">
+                <li key={idx} className="flex gap-3">
+                  <span className="font-mono text-xs tabular-nums text-[#93c5fd]">
                     0{idx + 1}
                   </span>
                   <span>{point}</span>
@@ -156,12 +159,12 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
           </div>
         </div>
 
-        <div className="rounded-2xl border border-[rgba(225,242,230,0.14)] bg-[#111a19] p-6 sm:p-8">
-          <h2 className="text-xl font-bold text-[#f3f5ef]">
+        <div className="rounded-lg border border-white/[0.08] bg-[#111114] p-6 sm:p-8">
+          <h2 className="font-display text-xl font-semibold text-[#f4f4f0]">
             Quick Crypto-Security Literacy Check
           </h2>
-          <p className="mt-1 text-xs text-[#a7b4ad]">
-            Test your instincts against the common pitfalls we highlight in Busha community threads.
+          <p className="mt-1 text-xs text-[#a1a1aa]">
+            Test your instincts against common pitfalls covered in Busha community threads.
           </p>
 
           <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
@@ -172,9 +175,9 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
               return (
                 <div
                   key={qIdx}
-                  className="rounded-xl border border-[rgba(225,242,230,0.12)] bg-[#0b1010] p-5"
+                  className="rounded-md border border-white/[0.08] bg-[#09090b] p-5"
                 >
-                  <p className="text-sm font-semibold leading-relaxed text-[#f3f5ef]">
+                  <p className="text-sm font-medium leading-relaxed text-[#f4f4f0]">
                     {qIdx + 1}. {q.prompt}
                   </p>
                   <div className="mt-4 space-y-2">
@@ -187,12 +190,12 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
                           onClick={() =>
                             setAnswers((prev) => ({ ...prev, [qIdx]: optIdx }))
                           }
-                          className={`w-full rounded-lg border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
+                          className={`w-full rounded-md border px-3.5 py-2.5 text-left text-xs font-medium transition-colors cursor-pointer ${
                             picked
                               ? optIdx === q.correctIndex
-                                ? 'border-[#c9f36a] bg-[#c9f36a]/15 text-[#f3f5ef]'
-                                : 'border-[#ff9b70] bg-[#ff9b70]/15 text-[#ffd5c2]'
-                              : 'border-[rgba(225,242,230,0.14)] text-[#b5c2bb] hover:border-[rgba(225,242,230,0.3)] hover:text-[#f3f5ef]'
+                                ? 'border-emerald-400/50 bg-emerald-400/10 text-[#f4f4f0]'
+                                : 'border-amber-400/50 bg-amber-400/10 text-amber-100'
+                              : 'border-white/[0.1] text-[#a1a1aa] hover:border-white/25 hover:text-[#f4f4f0]'
                           }`}
                         >
                           {opt}
@@ -203,10 +206,10 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
                   {isAnswered && (
                     <div
                       role="status"
-                      className={`mt-4 flex items-start gap-2 rounded-lg border px-3 py-2.5 text-xs ${
+                      className={`mt-4 flex items-start gap-2 rounded-md border px-3 py-2.5 text-xs ${
                         isCorrect
-                          ? 'border-[#c9f36a]/40 bg-[#c9f36a]/10 text-[#e7f8bc]'
-                          : 'border-[#ff9b70]/40 bg-[#ff9b70]/10 text-[#ffd5c2]'
+                          ? 'border-emerald-400/40 bg-emerald-400/10 text-emerald-100'
+                          : 'border-amber-400/40 bg-amber-400/10 text-amber-100'
                       }`}
                     >
                       {isCorrect ? (
@@ -223,22 +226,22 @@ export function Web3HubPage({ onNavigate, onOpenPillarWork }: Web3HubPageProps) 
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[rgba(225,242,230,0.12)] pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-8">
           <button
             type="button"
-            onClick={() => onOpenPillarWork('web3')}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[rgba(225,242,230,0.2)] bg-[#111a19] px-5 py-2.5 text-sm font-semibold text-[#f3f5ef] hover:border-[#ff9b70] hover:text-[#ff9b70] cursor-pointer"
+            onClick={() => onNavigate('/work')}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md border border-white/[0.14] px-5 py-2.5 text-sm font-medium text-[#f4f4f0] transition-colors hover:border-white/30 cursor-pointer"
           >
-            See Web3 projects in Selected Work
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            Inspect Web3 Builds (Prism, StellarForge, Xelma)
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('/collaborate')}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-[#c9f36a] px-5 py-2.5 text-sm font-bold text-[#0b1010] hover:-translate-y-0.5 transition-transform cursor-pointer"
+            onClick={() => onNavigate('/contact')}
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#f4f4f0] px-5 py-2.5 text-sm font-semibold text-[#09090b] transition-colors hover:bg-white cursor-pointer"
           >
-            Commission Web3 copy or threads
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            Commission Web3 Education or Strategy
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
       </div>

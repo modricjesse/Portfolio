@@ -1,39 +1,28 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import type { PagePath } from '../utils/routerLogic';
+import { PROFILE } from '../data/portfolio';
+import type { PagePath, StaticPagePath } from '../utils/routerLogic';
 
 interface NavbarProps {
   currentPath: PagePath;
   onNavigate: (path: PagePath) => void;
 }
 
-const DESKTOP_NAV_ITEMS: { label: string; path: PagePath }[] = [
-  { label: 'About', path: '/about' },
-  { label: 'Expertise', path: '/expertise' },
-  { label: 'Work', path: '/work' },
-  { label: 'AI Lab', path: '/ai-lab' },
-  { label: 'Journey', path: '/journey' },
-];
-
-const MOBILE_NAV_ITEMS: { label: string; path: PagePath }[] = [
-  { label: 'Home', path: '/' },
-  { label: 'About', path: '/about' },
-  { label: 'Expertise', path: '/expertise' },
-  { label: 'Work', path: '/work' },
-  { label: 'Toolkit', path: '/toolkit' },
-  { label: 'Journey', path: '/journey' },
-  { label: 'AI Lab', path: '/ai-lab' },
-  { label: 'Web3 Hub', path: '/web3-hub' },
-  { label: 'Playground', path: '/playground' },
-  { label: 'Collaborate', path: '/collaborate' },
+const CENTER_LINKS: { path: StaticPagePath; label: string }[] = [
+  { path: '/work', label: 'Work' },
+  { path: '/skills', label: 'Skills' },
+  { path: '/experience', label: 'Experience' },
+  { path: '/ai-lab', label: 'AI Lab' },
+  { path: '/web3', label: 'Web3' },
 ];
 
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { user } = useAuth();
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, path: PagePath) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    path: StaticPagePath,
+  ) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) {
       return;
     }
@@ -42,29 +31,39 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
     onNavigate(path);
   };
 
+  const isRouteActive = (path: StaticPagePath) => {
+    if (path === '/work') {
+      return currentPath === '/work' || currentPath.startsWith('/work/');
+    }
+    return currentPath === path;
+  };
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[rgba(225,242,230,0.13)] bg-[#0b1010]/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-8 px-5 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-[1160px] items-center justify-between gap-4 px-5 sm:px-6">
+        {/* Zone 1: Brand Wordmark */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          aria-current={currentPath === '/' ? 'page' : undefined}
-          className="font-display text-lg font-extrabold tracking-tight text-[#f3f5ef] whitespace-nowrap shrink-0 transition-colors duration-150 hover:text-[#c9f36a] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9f36a]"
+          className="font-display text-base font-bold tracking-tight text-[#f4f4f0] transition-opacity hover:opacity-85 whitespace-nowrap"
         >
-          Jesse Modric
+          {PROFILE.fullName}
         </a>
 
-        <nav className="hidden md:flex items-center gap-7" aria-label="Primary navigation">
-          {DESKTOP_NAV_ITEMS.map((item) => {
-            const active = currentPath === item.path;
+        {/* Zone 2: Primary Center Navigation (5 links, single-line) */}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+          {CENTER_LINKS.map((item) => {
+            const active = isRouteActive(item.path);
             return (
               <a
                 key={item.path}
                 href={item.path}
                 onClick={(e) => handleLinkClick(e, item.path)}
                 aria-current={active ? 'page' : undefined}
-                className={`text-sm font-medium transition-colors duration-150 hover:text-[#c9f36a] hover:underline underline-offset-4 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#c9f36a] ${
-                  active ? 'text-[#c9f36a] underline' : 'text-[#b3c0b9]'
+                className={`text-sm font-medium transition-colors duration-150 whitespace-nowrap ${
+                  active
+                    ? 'text-[#f4f4f0]'
+                    : 'text-[#a1a1aa] hover:text-[#f4f4f0]'
                 }`}
               >
                 {item.label}
@@ -73,55 +72,74 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Zone 3: Single Primary CTA + Mobile Toggle */}
+        <div className="flex items-center gap-3">
           <a
-            href="/collaborate"
-            onClick={(e) => handleLinkClick(e, '/collaborate')}
-            aria-current={currentPath === '/collaborate' ? 'page' : undefined}
-            className={`hidden sm:inline-flex items-center justify-center rounded-lg px-4 py-2 text-xs font-bold transition-transform duration-150 hover:-translate-y-0.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#c9f36a] ${
-              currentPath === '/collaborate'
-                ? 'bg-[#f3f5ef] text-[#0b1010]'
-                : 'bg-[#c9f36a] text-[#0b1010]'
+            href="/contact"
+            onClick={(e) => handleLinkClick(e, '/contact')}
+            aria-current={currentPath === '/contact' ? 'page' : undefined}
+            className={`hidden min-h-[38px] items-center justify-center rounded-md px-4 py-2 text-xs font-semibold transition-colors duration-150 md:inline-flex whitespace-nowrap ${
+              currentPath === '/contact'
+                ? 'bg-[#e4e4df] text-[#09090b]'
+                : 'bg-[#f4f4f0] text-[#09090b] hover:bg-white'
             }`}
           >
-            {user ? 'Workspace' : 'Get in touch'}
+            Contact
           </a>
+
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
-            aria-controls="mobile-nav-drawer"
+            aria-controls="mobile-navigation-drawer"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[rgba(225,242,230,0.16)] bg-[#111a19] text-[#f3f5ef] md:hidden focus-visible:outline-2 focus-visible:outline-[#c9f36a]"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-white/[0.12] text-[#f4f4f0] transition-colors hover:border-white/25 md:hidden cursor-pointer"
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
+      {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
-          id="mobile-nav-drawer"
+          id="mobile-navigation-drawer"
           aria-label="Mobile navigation"
-          className="fixed inset-x-0 top-16 z-40 border-b border-[rgba(225,242,230,0.13)] bg-[#0b1010] px-5 py-4 shadow-xl md:hidden"
+          className="border-t border-white/[0.08] bg-[#09090b] px-5 py-4 md:hidden"
         >
-          <div className="flex flex-col divide-y divide-[rgba(225,242,230,0.1)]">
-            {MOBILE_NAV_ITEMS.map((item) => {
-              const active = currentPath === item.path;
+          <div className="flex flex-col divide-y divide-white/[0.06]">
+            {CENTER_LINKS.map((item) => {
+              const active = isRouteActive(item.path);
               return (
                 <a
                   key={item.path}
                   href={item.path}
                   onClick={(e) => handleLinkClick(e, item.path)}
                   aria-current={active ? 'page' : undefined}
-                  className={`py-3 text-sm font-semibold transition-colors ${
-                    active ? 'text-[#c9f36a]' : 'text-[#f3f5ef] hover:text-[#c9f36a]'
+                  className={`flex min-h-[44px] items-center justify-between text-sm font-medium transition-colors ${
+                    active ? 'text-[#f4f4f0]' : 'text-[#a1a1aa] hover:text-[#f4f4f0]'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {active && (
+                    <span className="font-mono text-[11px] text-[#93c5fd]">Active</span>
+                  )}
                 </a>
               );
             })}
+            <div className="pt-4">
+              <a
+                href="/contact"
+                onClick={(e) => handleLinkClick(e, '/contact')}
+                className="flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#f4f4f0] px-4 text-sm font-semibold text-[#09090b] transition-colors hover:bg-white"
+              >
+                Contact Modric Jesse
+              </a>
+            </div>
           </div>
         </nav>
       )}

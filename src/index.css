@@ -6,12 +6,25 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  --bg-obsidian: #09090b;
+  --surface-graphite: #111114;
+  --surface-elevated: #18181c;
+  --ink-ivory: #f4f4f0;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #71717a;
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.22);
+  --accent-sky: #93c5fd;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #0b1010;
-    color: #f3f5ef;
+    background-color: var(--bg-obsidian);
+    color: var(--ink-ivory);
+    letter-spacing: 0.005em;
   }
 
   h1, h2, h3, .font-display {

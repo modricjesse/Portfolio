@@ -2,34 +2,38 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   getPageConfig,
+  getProjectSlugFromPath,
   normalizeRoutePath,
   PORTFOLIO_PAGES,
+  toProjectSlug,
 } from './routerLogic';
 
-test('PORTFOLIO_PAGES defines exactly 10 distinct pages', () => {
-  assert.equal(PORTFOLIO_PAGES.length, 10);
+test('PORTFOLIO_PAGES defines 7 streamlined core pages', () => {
+  assert.equal(PORTFOLIO_PAGES.length, 7);
   const paths = new Set(PORTFOLIO_PAGES.map((p) => p.path));
-  assert.equal(paths.size, 10);
+  assert.equal(paths.size, 7);
 });
 
-test('normalizeRoutePath resolves all 10 routes, trailing slashes, and unknown fallbacks', () => {
+test('normalizeRoutePath resolves core pages, dynamic /work/:slug pages, and legacy redirects', () => {
   assert.equal(normalizeRoutePath('/'), '/');
   assert.equal(normalizeRoutePath('/work'), '/work');
-  assert.equal(normalizeRoutePath('/About/'), '/about');
-  assert.equal(normalizeRoutePath('/expertise?lens=ai#top'), '/expertise');
-  assert.equal(normalizeRoutePath('/toolkit'), '/toolkit');
-  assert.equal(normalizeRoutePath('/journey'), '/journey');
+  assert.equal(normalizeRoutePath('/work/Hospital/'), '/work/hospital');
+  assert.equal(normalizeRoutePath('/work/Solana-Rust-Bootcamp-EN-'), '/work/solana-rust-bootcamp-en');
+  assert.equal(normalizeRoutePath('/skills?tab=stack'), '/skills');
+  assert.equal(normalizeRoutePath('/experience'), '/experience');
   assert.equal(normalizeRoutePath('/ai-lab'), '/ai-lab');
-  assert.equal(normalizeRoutePath('/web3-hub/'), '/web3-hub');
-  assert.equal(normalizeRoutePath('/playground'), '/playground');
-  assert.equal(normalizeRoutePath('/collaborate'), '/collaborate');
-  assert.equal(normalizeRoutePath('/credentials'), '/');
+  assert.equal(normalizeRoutePath('/web3'), '/web3');
+  assert.equal(normalizeRoutePath('/contact'), '/contact');
+  assert.equal(normalizeRoutePath('/collaborate'), '/contact');
+  assert.equal(normalizeRoutePath('/web3-hub'), '/web3');
+  assert.equal(normalizeRoutePath('/about'), '/experience');
   assert.equal(normalizeRoutePath('/non-existent-page'), '/');
 });
 
-test('getPageConfig returns matching metadata for each route', () => {
-  assert.equal(getPageConfig('/ai-lab').navLabel, 'AI Lab');
-  assert.equal(getPageConfig('/web3-hub').navLabel, 'Web3 Hub');
-  assert.equal(getPageConfig('/playground').navLabel, 'Playground');
-  assert.equal(getPageConfig('/collaborate').navLabel, 'Collaborate');
+test('getProjectSlugFromPath and toProjectSlug extract clean URL slugs', () => {
+  assert.equal(toProjectSlug('Xelma-Backend'), 'xelma-backend');
+  assert.equal(getProjectSlugFromPath('/work/stellarforge'), 'stellarforge');
+  assert.equal(getProjectSlugFromPath('/work'), null);
+  assert.equal(getPageConfig('/work/prism').navLabel, 'Work');
+  assert.equal(getPageConfig('/contact').navLabel, 'Contact');
 });

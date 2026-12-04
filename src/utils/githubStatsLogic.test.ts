@@ -6,11 +6,11 @@ import type { GithubRepoDto } from './portfolioLogic';
 const SAMPLE_REPOS: GithubRepoDto[] = [
   {
     id: 1,
-    name: 'rudani-web',
-    fullName: 'Modricjesse/rudani-web',
-    description: 'Frontend prototype',
-    htmlUrl: 'https://github.com/Modricjesse/rudani-web',
-    homepage: 'https://rudani.vercel.app',
+    name: 'Hospital',
+    fullName: 'Modricjesse/Hospital',
+    description: 'Clinical workflow web app',
+    htmlUrl: 'https://github.com/Modricjesse/Hospital',
+    homepage: 'https://hospi-chain-eight.vercel.app',
     language: 'TypeScript',
     topics: ['react'],
     fork: false,

@@ -20,6 +20,19 @@ import {
   validateProjectInput,
   type GithubRepoDto,
 } from './src/utils/portfolioLogic.ts';
+import {
+  formatGeminiApiError,
+  validateAudioTranscribeRequest,
+  validateChatRequest,
+  validateSearchRequest,
+  validateVideoRequest,
+} from './src/utils/geminiLabLogic.ts';
+import {
+  runGeminiChat,
+  runGeminiSearch,
+  runGeminiTranscribe,
+  runGeminiVideo,
+} from './src/lib/geminiService.ts';
 
 dotenv.config();
 
@@ -127,10 +140,76 @@ async function startServer() {
   const app = express();
   const port = Number(process.env.PORT || 3000);
 
-  app.use(express.json({ limit: '100kb' }));
+  const defaultJsonParser = express.json({ limit: '100kb' });
+  app.use((req, res, next) => {
+    if (req.path === '/api/gemini/transcribe') {
+      return next();
+    }
+    return defaultJsonParser(req, res, next);
+  });
 
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
+  });
+
+  app.post('/api/gemini/chat', async (req, res) => {
+    const validation = validateChatRequest(req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.error });
+    }
+    try {
+      const result = await runGeminiChat(validation.data);
+      return res.json(result);
+    } catch (error: unknown) {
+      console.error('Gemini chat error:', error);
+      const formatted = formatGeminiApiError(error);
+      return res.status(formatted.status).json({ error: formatted.message });
+    }
+  });
+
+  app.post('/api/gemini/search', async (req, res) => {
+    const validation = validateSearchRequest(req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.error });
+    }
+    try {
+      const result = await runGeminiSearch(validation.data.query);
+      return res.json(result);
+    } catch (error: unknown) {
+      console.error('Gemini search grounding error:', error);
+      const formatted = formatGeminiApiError(error);
+      return res.status(formatted.status).json({ error: formatted.message });
+    }
+  });
+
+  app.post('/api/gemini/transcribe', express.json({ limit: '15mb' }), async (req, res) => {
+    const validation = validateAudioTranscribeRequest(req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.error });
+    }
+    try {
+      const result = await runGeminiTranscribe(validation.data);
+      return res.json(result);
+    } catch (error: unknown) {
+      console.error('Gemini audio transcription error:', error);
+      const formatted = formatGeminiApiError(error);
+      return res.status(formatted.status).json({ error: formatted.message });
+    }
+  });
+
+  app.post('/api/gemini/video', async (req, res) => {
+    const validation = validateVideoRequest(req.body);
+    if (!validation.valid) {
+      return res.status(400).json({ error: validation.error });
+    }
+    try {
+      const result = await runGeminiVideo(validation.data);
+      return res.json(result);
+    } catch (error: unknown) {
+      console.error('Gemini video generation error:', error);
+      const formatted = formatGeminiApiError(error);
+      return res.status(formatted.status).json({ error: formatted.message });
+    }
   });
 
   app.get('/api/github-repos', async (_req, res) => {

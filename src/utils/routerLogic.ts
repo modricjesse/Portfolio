@@ -1,17 +1,16 @@
-export type PagePath =
+export type StaticPagePath =
   | '/'
-  | '/about'
-  | '/expertise'
   | '/work'
-  | '/toolkit'
-  | '/journey'
+  | '/skills'
+  | '/experience'
+  | '/web3'
   | '/ai-lab'
-  | '/web3-hub'
-  | '/playground'
-  | '/collaborate';
+  | '/contact';
+
+export type PagePath = StaticPagePath | `/work/${string}`;
 
 export interface PageConfig {
-  path: PagePath;
+  path: StaticPagePath;
   navLabel: string;
   pageTitle: string;
   eyebrow: string;
@@ -22,101 +21,119 @@ export const PORTFOLIO_PAGES: readonly PageConfig[] = [
   {
     path: '/',
     navLabel: 'Home',
-    pageTitle: 'Jesse Modric — Hybrid Portfolio',
+    pageTitle: 'Modric Jesse — Software Engineer, AI Instructor & Web3 Educator',
     eyebrow: 'Overview',
     summary:
-      'Hybrid overview uniting software engineering, NVIDIA DLI AI education, and Web3 strategy.',
-  },
-  {
-    path: '/about',
-    navLabel: 'About',
-    pageTitle: 'About — Jesse Modric',
-    eyebrow: '01. Biography & Credentials',
-    summary:
-      'B.Sc. Computer Science at UNN, Enugu to Lagos transition, certifications, and builder philosophy.',
-  },
-  {
-    path: '/expertise',
-    navLabel: 'Expertise',
-    pageTitle: 'Expertise — Jesse Modric',
-    eyebrow: '02. Core Capabilities',
-    summary:
-      'Software builds, applied AI workshops, Web3 ecosystem education, and conversion copywriting.',
+      'Software engineering, live open-source builds, NVIDIA DLI AI instruction, and Busha Web3 education.',
   },
   {
     path: '/work',
     navLabel: 'Work',
-    pageTitle: 'Selected Work — Jesse Modric',
-    eyebrow: '03. Projects & Repositories',
+    pageTitle: 'Selected Work & Live Builds — Modric Jesse',
+    eyebrow: '01. Live Builds & Repositories',
     summary:
-      '12 featured case studies, live @Modricjesse GitHub repositories, UNN thesis research, and Web3 campaigns.',
+      'Verified production web deployments and live GitHub repositories across TypeScript, Rust, React, and Web3.',
   },
   {
-    path: '/toolkit',
-    navLabel: 'Toolkit',
-    pageTitle: 'Toolkit — Jesse Modric',
-    eyebrow: '04. Stack & Workflows',
+    path: '/skills',
+    navLabel: 'Skills',
+    pageTitle: 'Skills & Technical Stack — Modric Jesse',
+    eyebrow: '02. Engineering Capabilities',
     summary:
-      'Languages, frameworks, NVIDIA DLI / RAG tooling, cloud platforms, and Web3 protocol focus.',
+      'Full-stack engineering, applied AI & RAG instruction, smart-contract ecosystems, and technical communication.',
   },
   {
-    path: '/journey',
-    navLabel: 'Journey',
-    pageTitle: 'Journey & Beyond — Jesse Modric',
-    eyebrow: '05. Trajectory & Life',
+    path: '/experience',
+    navLabel: 'Experience',
+    pageTitle: 'Experience & Credentials — Modric Jesse',
+    eyebrow: '03. Roles & Certifications',
     summary:
-      'Career timeline from Nsukka classrooms to Lagos 2026 alongside football stats, cooking, and outreach.',
+      'NVIDIA DLI Certified Instructor, Busha Web3 Educator, software engineering, and technical instruction roles.',
   },
   {
     path: '/ai-lab',
     navLabel: 'AI Lab',
-    pageTitle: 'AI & RAG Lab — Jesse Modric',
-    eyebrow: '06. Interactive AI & DLI',
+    pageTitle: 'Interactive AI Lab — Modric Jesse',
+    eyebrow: '04. Applied Gemini & RAG Studio',
     summary:
-      'Interactive RAG architecture simulator, prompt retrieval lab, and NVIDIA DLI workshop syllabus explorer.',
+      'Multi-turn Gemini chat, live Google Search grounding, audio transcription, video generation, and RAG retrieval traces.',
   },
   {
-    path: '/web3-hub',
-    navLabel: 'Web3 Hub',
-    pageTitle: 'Web3 & Busha Hub — Jesse Modric',
-    eyebrow: '07. Ecosystem Threads',
+    path: '/web3',
+    navLabel: 'Web3',
+    pageTitle: 'Web3 & Ecosystem Strategy — Modric Jesse',
+    eyebrow: '05. Protocol Education & Security',
     summary:
-      'Interactive Busha, CoW DAO, 0G Labs & Pharos explainers paired with a crypto-security self-check.',
+      'Busha Web3 education, CoW DAO & Stellar/Soroban protocol breakdowns, and practical crypto-security literacy.',
   },
   {
-    path: '/playground',
-    navLabel: 'Playground',
-    pageTitle: 'Interactive Playground — Jesse Modric',
-    eyebrow: '08. Estimator & Trivia',
+    path: '/contact',
+    navLabel: 'Contact',
+    pageTitle: 'Contact & Collaboration — Modric Jesse',
+    eyebrow: '06. Inquiries, Calendar & GitHub',
     summary:
-      'Build a tailored project brief in seconds or test your instincts in the football & engineering trivia quiz.',
-  },
-  {
-    path: '/collaborate',
-    navLabel: 'Collaborate',
-    pageTitle: 'Collaborate & Analytics — Jesse Modric',
-    eyebrow: '09. Workspace, Stats & Calendar',
-    summary:
-      'Live GitHub contribution analytics, Google Calendar booking, tracked inquiries, and peer endorsements.',
+      'Direct email, tracked collaboration briefs, Google Calendar booking, peer endorsements, and live GitHub metrics.',
   },
 ] as const;
 
-const VALID_PATHS = new Set<string>(PORTFOLIO_PAGES.map((p) => p.path));
+const VALID_STATIC_PATHS = new Set<string>(PORTFOLIO_PAGES.map((p) => p.path));
+
+const LEGACY_REDIRECTS: Record<string, StaticPagePath> = {
+  '/about': '/experience',
+  '/expertise': '/skills',
+  '/toolkit': '/skills',
+  '/journey': '/experience',
+  '/web3-hub': '/web3',
+  '/collaborate': '/contact',
+  '/playground': '/work',
+};
+
+export function toProjectSlug(input: string): string {
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
 
 export function normalizeRoutePath(rawPath: string): PagePath {
   if (!rawPath) return '/';
   const withoutHashOrQuery = rawPath.split(/[?#]/)[0] || '/';
   const cleaned =
     withoutHashOrQuery.length > 1
-      ? withoutHashOrQuery.replace(/\/+$/, '').toLowerCase()
+      ? withoutHashOrQuery.replace(/\/+$/, '')
       : '/';
+  const lower = cleaned.toLowerCase();
 
-  if (VALID_PATHS.has(cleaned)) {
-    return cleaned as PagePath;
+  if (VALID_STATIC_PATHS.has(lower)) {
+    return lower as StaticPagePath;
   }
+
+  if (lower in LEGACY_REDIRECTS) {
+    return LEGACY_REDIRECTS[lower];
+  }
+
+  if (lower.startsWith('/work/')) {
+    const rawSlug = cleaned.slice('/work/'.length);
+    const slug = toProjectSlug(decodeURIComponent(rawSlug));
+    if (slug) {
+      return `/work/${slug}`;
+    }
+    return '/work';
+  }
+
   return '/';
 }
 
+export function getProjectSlugFromPath(path: PagePath): string | null {
+  if (!path.startsWith('/work/')) return null;
+  const slug = path.slice('/work/'.length).trim();
+  return slug || null;
+}
+
 export function getPageConfig(path: PagePath): PageConfig {
+  if (path.startsWith('/work/')) {
+    return PORTFOLIO_PAGES.find((p) => p.path === '/work') ?? PORTFOLIO_PAGES[0];
+  }
   return PORTFOLIO_PAGES.find((p) => p.path === path) ?? PORTFOLIO_PAGES[0];
 }
